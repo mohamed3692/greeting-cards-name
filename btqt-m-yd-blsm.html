@@ -1,0 +1,1867 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="هديتي HADYTI — اصنع كارتًا أو هدية رقمية أو فيديو مفاجأة باسم من تحب، لكل المناسبات." />
+<link rel="icon" href="data:," />
+<title>HADYTI – هديتي | اصنع مفاجأة باسم من تحب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root,:root[data-theme="light"]{
+    --bg:#f7f4ff;--surface:#ffffff;--surface2:#efe9ff;--ink:#211638;--muted:#62577d;
+    --accent:#7c2d8e;--accent2:#e5486c;--gold:#b8860b;--teal:#0e7a5f;--line:#ddd2f5;
+    --wa:#1faa55;--shadow:0 18px 45px rgba(70,35,130,.14);color-scheme:light;
+  }
+  :root[data-theme="dark"]{
+    --bg:#07050d;--surface:#14101f;--surface2:#211a33;--ink:#ffffff;--muted:#cfc6e8;
+    --accent:#c084fc;--accent2:#fb7185;--gold:#e3b341;--teal:#34d399;--line:#382d55;
+    --wa:#1faa55;--shadow:0 18px 45px rgba(0,0,0,.6);color-scheme:dark;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#07050d;--surface:#14101f;--surface2:#211a33;--ink:#fff;--muted:#cfc6e8;
+      --accent:#c084fc;--accent2:#fb7185;--gold:#e3b341;--teal:#34d399;--line:#382d55;
+      --shadow:0 18px 45px rgba(0,0,0,.6);color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,sans-serif;line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));transition:background-color .25s,color .25s}
+  button,input,textarea,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 52px}
+  section{scroll-margin-top:92px}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--line);
+    padding-top:env(safe-area-inset-top,0px)}
+  .topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-inline-end:auto}
+  .brand-mark{width:44px;height:44px;border-radius:13px;flex:none;position:relative;
+    background:linear-gradient(140deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
+  .brand-mark::before{content:"";position:absolute;inset:0;margin:auto;width:9px;height:100%;background:rgba(255,255,255,.85)}
+  .brand-mark::after{content:"";position:absolute;inset:0;margin:auto;height:9px;width:100%;background:rgba(255,255,255,.55)}
+  .brand b{font-size:1.28rem;font-weight:900;line-height:1.15;display:block}
+  .brand small{color:var(--muted);font-weight:700;letter-spacing:.14em;direction:ltr;display:block;text-align:right}
+  .navlinks{display:none;gap:4px}
+  .navlinks a{text-decoration:none;font-weight:800;padding:8px 11px;border-radius:999px;color:var(--muted)}
+  .navlinks a:hover{background:var(--surface2);color:var(--ink)}
+  @media(min-width:1020px){.navlinks{display:flex}}
+  .theme-toggle{min-height:46px;padding:8px 15px;border-radius:999px;border:2px solid var(--line);
+    background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;gap:8px;font-weight:900}
+  .theme-toggle svg{width:21px;height:21px;flex:none}
+  .theme-toggle .icon-sun,.theme-toggle .lbl-day{display:none}
+  :root[data-theme="dark"] .theme-toggle .icon-moon,:root[data-theme="dark"] .theme-toggle .lbl-night{display:none}
+  :root[data-theme="dark"] .theme-toggle .icon-sun,:root[data-theme="dark"] .theme-toggle .lbl-day{display:inline-flex}
+  @media(max-width:560px){.theme-toggle .lbl-night,.theme-toggle .lbl-day{display:none!important}
+    :root[data-theme="dark"] .theme-toggle .icon-sun{display:block}}
+
+  /* ---------- hero ---------- */
+  .hero{margin-top:18px;border-radius:30px;overflow:hidden;position:relative;color:#fff;
+    background:
+      radial-gradient(560px 320px at 12% 0%,rgba(242,201,76,.5),transparent 62%),
+      radial-gradient(640px 420px at 92% 110%,rgba(229,72,108,.65),transparent 62%),
+      linear-gradient(140deg,#1b0f3d 0%,#4c1d7a 55%,#8e2a5c 100%);
+    box-shadow:var(--shadow)}
+  .hero-in{display:grid;gap:8px;padding:38px 24px 30px;position:relative;z-index:1}
+  @media(min-width:900px){.hero-in{grid-template-columns:1.05fr .95fr;align-items:center;padding:52px 48px 44px}}
+  .hero .kicker{font-weight:900;color:#f2c94c;margin:0 0 6px;font-size:1.02rem}
+  .hero h1{font-family:"Aref Ruqaa",serif;font-size:clamp(2.15rem,6.4vw,3.7rem);line-height:1.4;margin:0}
+  .hero h1 .hl{color:#f2c94c}
+  .hero .slogan{font-size:1.14rem;font-weight:700;color:#f3eaff;margin:12px 0 0;max-width:34em}
+  .hero-cta{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
+  .hero-facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .hero-facts span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+    border-radius:999px;padding:4px 14px;font-weight:800;font-size:.92rem}
+  .hero-cards{position:relative;height:430px;display:none}
+  @media(min-width:900px){.hero-cards{display:block}}
+  .sample{position:absolute;width:47%;aspect-ratio:4/5;border-radius:22px;color:#fff;text-align:center;
+    padding:24px 14px;box-shadow:0 26px 55px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center}
+  .sample .s-occ{font-weight:800;opacity:.9;font-size:.88rem}
+  .sample .s-head{font-family:"Aref Ruqaa",serif;font-size:1.62rem;line-height:1.5;margin-top:8px}
+  .sample .s-name{font-family:"Aref Ruqaa",serif;font-size:1.42rem;margin-top:auto}
+  .sample.a{inset-inline-start:0;top:42px;transform:rotate(-6deg);background:linear-gradient(155deg,#0b1035,#2b1a5e)}
+  .sample.b{inset-inline-end:0;top:0;transform:rotate(5deg);background:linear-gradient(155deg,#8e2a5c,#e56b9f);z-index:2}
+  .sample.c{inset-inline-start:27%;bottom:-18px;transform:rotate(-2deg);background:linear-gradient(155deg,#04382c,#0e7a5f);z-index:3}
+
+  .btn{min-height:54px;border-radius:16px;border:none;font-weight:900;font-size:1.04rem;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;
+    text-decoration:none;text-align:center}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+  .btn.gold{background:#f2c94c;color:#3a2a00}
+  .btn.wa{background:var(--wa);color:#fff}
+  .btn.ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+  .btn.small{min-height:46px;font-size:.96rem;padding:8px 16px;border-radius:13px}
+  .btn[disabled]{opacity:.6;cursor:wait}
+
+  /* ---------- product trio ---------- */
+  .trio{display:grid;gap:14px;margin-top:20px}
+  @media(min-width:820px){.trio{grid-template-columns:repeat(3,1fr)}}
+  .trio a{text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    padding:22px;box-shadow:var(--shadow);display:block}
+  .trio .no{font-family:"Aref Ruqaa",serif;font-size:1.5rem;color:var(--accent2);line-height:1}
+  .trio h3{margin:6px 0 4px;font-size:1.3rem;font-weight:900}
+  .trio p{margin:0;color:var(--muted)}
+  .trio .go{font-weight:900;color:var(--accent);margin-top:10px;display:inline-block}
+
+  /* ---------- sections & panels ---------- */
+  .sec{margin-top:44px}
+  .sec-head h2{font-family:"Aref Ruqaa",serif;font-size:clamp(1.55rem,4vw,2.15rem);margin:0;line-height:1.45}
+  .sec-head p{color:var(--muted);margin:4px 0 18px;max-width:46em}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;
+    box-shadow:var(--shadow);margin-bottom:18px}
+  .panel h3{margin:0 0 4px;font-size:1.12rem;font-weight:900}
+  .panel .hint{margin:0 0 14px;color:var(--muted);font-size:.93rem}
+  .step-no{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:.92rem;font-weight:900;
+    margin-inline-end:8px;vertical-align:-6px}
+  .grid2{display:grid;gap:18px}
+  @media(min-width:900px){.grid2{grid-template-columns:1fr 1fr;align-items:start}}
+  .grid3{display:grid;gap:14px}
+  @media(min-width:900px){.grid3{grid-template-columns:repeat(3,1fr)}}
+
+  label.field{display:block;font-weight:800;margin:14px 0 6px}
+  label.field:first-of-type{margin-top:0}
+  input[type="text"],input[type="date"],input[type="datetime-local"],input[type="number"],textarea,select{
+    width:100%;border:2px solid var(--line);border-radius:14px;background:var(--bg);
+    padding:11px 14px;font-size:1.04rem;min-height:50px}
+  textarea{min-height:96px;resize:vertical;line-height:1.8}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
+  input::placeholder,textarea::placeholder{color:var(--muted);opacity:.85}
+  input[type="color"]{width:100%;height:50px;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:5px;cursor:pointer}
+  .color-row{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+  .color-row label{font-weight:800;font-size:.92rem;display:block}
+  .file-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  .file-label{display:inline-flex;align-items:center;min-height:48px;padding:9px 18px;border-radius:999px;
+    border:2px dashed var(--accent);color:var(--accent);font-weight:900;cursor:pointer}
+  .file-label input{position:absolute;opacity:0;width:1px;height:1px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{min-height:46px;padding:8px 17px;border-radius:999px;border:2px solid var(--line);
+    background:var(--surface2);font-weight:800;font-size:.99rem}
+  .chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+  .chip:active{transform:scale(.97)}
+  .phrases{display:grid;gap:9px}
+  .phrase{text-align:right;border:2px solid var(--line);background:var(--bg);border-radius:14px;
+    padding:11px 15px;font-size:.98rem;line-height:1.75;min-height:46px;width:100%}
+  .phrase[aria-pressed="true"]{border-color:var(--accent);background:var(--surface2);font-weight:700}
+  .shuffle{margin-top:11px;min-height:46px;padding:8px 18px;border-radius:999px;
+    border:2px dashed var(--accent);background:transparent;color:var(--accent);font-weight:900}
+  .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+  @media(max-width:420px){.themes{grid-template-columns:repeat(2,1fr)}}
+  .theme{border:3px solid transparent;border-radius:16px;padding:0;overflow:hidden;min-height:84px;position:relative;color:#fff}
+  .theme span{position:absolute;inset-inline:0;bottom:0;padding:14px 4px 6px;font-weight:800;font-size:.9rem;
+    background:linear-gradient(transparent,rgba(0,0,0,.45))}
+  .theme[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--accent)}
+
+  /* ---------- occasions ---------- */
+  .occ-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+  @media(min-width:700px){.occ-grid{grid-template-columns:repeat(4,1fr)}}
+  .occ-card{border:none;border-radius:19px;color:#fff;padding:18px 14px;min-height:118px;text-align:right;
+    display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow)}
+  .occ-card b{font-size:1.12rem;font-weight:900}
+  .occ-card span{opacity:.92;font-weight:700;font-size:.9rem}
+  .occ-card .use{margin-top:auto;background:rgba(255,255,255,.22);border-radius:999px;
+    padding:2px 12px;font-size:.82rem;font-weight:800;align-self:flex-start}
+  .occ-card[aria-pressed="true"]{outline:3px solid var(--gold);outline-offset:2px}
+  .empty-note{color:var(--muted);font-weight:700;padding:14px 4px}
+
+  /* ---------- editor & card ---------- */
+  .layout{display:grid;grid-template-columns:1fr;gap:22px}
+  @media(min-width:960px){.layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+    .preview-col{position:sticky;top:92px}}
+  .card-shell{container-type:inline-size}
+  .gcard{position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);
+    color:#fff;isolation:isolate;--card-font:"Aref Ruqaa",serif}
+  .gcard .deco{position:absolute;inset:0;z-index:0;width:100%;height:100%}
+  .gcard .frame{position:absolute;inset:4.2cqw;border:2px solid rgba(255,255,255,.55);border-radius:18px;z-index:1;pointer-events:none}
+  .gcard .frame::after{content:"";position:absolute;inset:1.4cqw;border:1px solid rgba(255,255,255,.35);border-radius:13px}
+  .gcard .big-year{position:absolute;inset-inline:0;bottom:6cqw;z-index:0;text-align:center;font-weight:900;
+    font-size:30cqw;line-height:1;color:rgba(255,255,255,.13);direction:ltr}
+  .gcard .content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;
+    text-align:center;padding:11cqw 10cqw 9cqw}
+  .gcard .occ{font-size:4.4cqw;font-weight:800;opacity:.92;margin:0}
+  .gcard .headline{font-family:var(--card-font);font-size:11.5cqw;line-height:1.45;margin:1cqw 0 0;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+  .gcard .divider{display:flex;align-items:center;gap:3cqw;margin:4.5cqw 0 1cqw;width:62%}
+  .gcard .divider::before,.gcard .divider::after{content:"";flex:1;height:2px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent)}
+  .gcard .divider i{width:2.6cqw;height:2.6cqw;background:#fff;transform:rotate(45deg);border-radius:.6cqw;flex:none}
+  .gcard .photo{width:25cqw;height:25cqw;border-radius:50%;object-fit:cover;border:1.2cqw solid rgba(255,255,255,.85);
+    margin-top:3cqw;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .gcard .to{font-size:4.6cqw;font-weight:700;opacity:.92;margin:2cqw 0 0}
+  .gcard .name{font-family:var(--card-font);font-size:10.5cqw;line-height:1.5;margin:0;
+    text-shadow:0 3px 18px rgba(0,0,0,.35);max-width:100%;overflow-wrap:break-word}
+  .gcard .msg{font-size:4.7cqw;line-height:1.95;font-weight:600;margin:4cqw 0 0;max-width:34ch}
+  .gcard .from{margin-top:auto;font-size:4.4cqw;font-weight:800;opacity:.95}
+  .gcard .brandline{font-size:3.4cqw;font-weight:800;opacity:.75;margin-top:1.6cqw;letter-spacing:.04em}
+  .gcard.has-photo .content{padding-top:8cqw}
+  .gcard.has-photo .headline{font-size:9.6cqw}
+  .gcard.has-photo .divider{margin:2.4cqw 0 0}
+  .gcard.has-photo .name{font-size:9cqw}
+  .gcard.has-photo .msg{font-size:4.3cqw;margin-top:2.4cqw;line-height:1.8}
+  @keyframes riseIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .gcard.animated .content>*{animation:riseIn .9s ease both}
+  .gcard.animated .headline{animation-delay:.15s}
+  .gcard.animated .divider{animation-delay:.35s}
+  .gcard.animated .photo{animation:riseIn .9s .45s ease both,floaty 3.2s 1.4s ease-in-out infinite}
+  .gcard.animated .to{animation-delay:.5s}
+  .gcard.animated .name{animation-delay:.65s}
+  .gcard.animated .msg{animation-delay:.95s}
+  .gcard.animated .from,.gcard.animated .brandline{animation-delay:1.2s}
+  .gcard.animated .deco{animation:floaty 5s ease-in-out infinite}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}
+  .actions .primary{grid-column:1/-1;font-size:1.14rem}
+  .share-note{color:var(--muted);font-size:.9rem;text-align:center;margin:10px 4px 0}
+  .preview-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+
+  /* ---------- examples ---------- */
+  .ex-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:900px){.ex-grid{grid-template-columns:repeat(4,1fr)}}
+  .ex{border:none;border-radius:18px;aspect-ratio:4/5;color:#fff;padding:16px 12px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:6px;text-align:center;box-shadow:var(--shadow)}
+  .ex .ex-head{font-family:"Aref Ruqaa",serif;font-size:1.32rem;line-height:1.5}
+  .ex .ex-name{font-weight:800;opacity:.95}
+  .ex .ex-use{font-size:.82rem;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 12px;font-weight:700}
+
+  /* ---------- gift / surprises ---------- */
+  .gift-stage{text-align:center;padding:10px 0 4px}
+  .gift-box{width:170px;height:150px;margin:14px auto 6px;position:relative;background:none;border:none;padding:0}
+  .gift-box .box{position:absolute;inset-inline:8px;bottom:0;height:104px;border-radius:14px;
+    background:linear-gradient(150deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
+  .gift-box .box::before{content:"";position:absolute;inset:0;margin:auto;width:26px;height:100%;background:#f2c94c}
+  .gift-box .lid{position:absolute;inset-inline:0;top:22px;height:38px;border-radius:12px;z-index:2;
+    background:linear-gradient(150deg,var(--accent2),var(--accent));transition:transform .7s ease,opacity .7s}
+  .gift-box .lid::before{content:"";position:absolute;inset:0;margin:auto;width:26px;height:100%;background:#f2c94c}
+  .gift-box .bow{position:absolute;top:0;inset-inline:0;margin:auto;width:74px;height:34px;z-index:3;transition:transform .7s ease,opacity .7s}
+  .gift-box .bow::before,.gift-box .bow::after{content:"";position:absolute;top:4px;width:34px;height:26px;
+    border:7px solid #f2c94c;border-radius:50%}
+  .gift-box .bow::before{inset-inline-start:0;transform:rotate(-24deg)}
+  .gift-box .bow::after{inset-inline-end:0;transform:rotate(24deg)}
+  .gift-box.open .lid{transform:translateY(-64px) rotate(-16deg);opacity:0}
+  .gift-box.open .bow{transform:translateY(-84px);opacity:0}
+  .gift-reveal{display:none;margin-top:8px}
+  .gift-reveal.show{display:block;animation:riseIn .8s ease both}
+  .gift-reveal .g-name{font-family:"Aref Ruqaa",serif;font-size:1.9rem;color:var(--accent)}
+  .gift-reveal .g-msg{font-size:1.08rem;max-width:36em;margin:6px auto}
+  .countdown{font-weight:900;color:var(--accent2);font-size:1.08rem;min-height:1.7em}
+  .scratch-wrap{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:var(--surface2);
+    border:2px solid var(--line)}
+  .scratch-under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:18px;gap:4px}
+  .scratch-under b{font-family:"Aref Ruqaa",serif;font-size:1.55rem;color:var(--accent)}
+  .scratch-under span{font-weight:700;color:var(--muted)}
+  #scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+  .wheel-wrap{text-align:center}
+  .wheel{width:230px;height:230px;border-radius:50%;margin:12px auto;position:relative;
+    border:10px solid var(--surface);box-shadow:var(--shadow);
+    background:conic-gradient(#e5486c 0 45deg,#f2c94c 45deg 90deg,#0e7a5f 90deg 135deg,#2f9be8 135deg 180deg,
+      #8b3fd9 180deg 225deg,#e56b9f 225deg 270deg,#0d9488 270deg 315deg,#c22f4a 315deg 360deg);
+    transition:transform 4.2s cubic-bezier(.12,.8,.16,1)}
+  .wheel::after{content:"هديتي";position:absolute;inset:0;margin:auto;width:74px;height:74px;border-radius:50%;
+    background:var(--surface);color:var(--accent);font-family:"Aref Ruqaa",serif;font-weight:700;
+    display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+  .wheel-pointer{width:0;height:0;margin:0 auto;border-inline:13px solid transparent;border-top:22px solid var(--gold)}
+  .wheel-result{font-weight:900;font-size:1.08rem;min-height:3.2em}
+
+  /* ---------- lists, pricing, roadmap ---------- */
+  .tick-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .tick-list li{padding-inline-start:30px;position:relative;font-weight:600}
+  .tick-list li::before{content:"";position:absolute;inset-inline-start:2px;top:9px;width:15px;height:15px;
+    border-radius:5px;background:linear-gradient(135deg,var(--accent),var(--accent2));transform:rotate(45deg)}
+  .price-grid{display:grid;gap:14px}
+  @media(min-width:760px){.price-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1080px){.price-grid{grid-template-columns:repeat(4,1fr)}}
+  .price-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column}
+  .price-card.featured{border:3px solid var(--accent2)}
+  .price-card h3{margin:0;font-size:1.18rem;font-weight:900}
+  .price-card .amount{font-family:"Aref Ruqaa",serif;font-size:1.85rem;color:var(--accent);margin:8px 0 2px;line-height:1.4}
+  .price-card p{color:var(--muted);margin:0 0 14px}
+  .price-card .btn{margin-top:auto}
+  .badge{display:inline-block;background:var(--surface2);color:var(--accent);border-radius:999px;
+    padding:2px 12px;font-weight:900;font-size:.84rem}
+  .road{display:grid;gap:10px}
+  .road-row{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+  @media(min-width:760px){.road-row{grid-template-columns:64px 1fr auto;align-items:center;gap:16px}}
+  .road-row .phase{font-family:"Aref Ruqaa",serif;font-size:1.35rem;color:var(--accent2)}
+  .road-row b{font-weight:900}
+  .road-row span{color:var(--muted)}
+  .status{font-weight:900;border-radius:999px;padding:3px 14px;font-size:.88rem;white-space:nowrap;justify-self:start}
+  .status.now{background:#dcf5e9;color:#065f46}
+  .status.next{background:#fef3c7;color:#92400e}
+  .status.server{background:var(--surface2);color:var(--accent)}
+  :root[data-theme="dark"] .status.now{background:#064e3b;color:#a7f3d0}
+  :root[data-theme="dark"] .status.next{background:#713f12;color:#fde68a}
+  .idea-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .idea-chips span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 15px;font-weight:800}
+  .reminder-item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--bg);
+    border:2px solid var(--line);border-radius:14px;padding:11px 15px;margin-top:10px}
+  .reminder-item b{margin-inline-end:auto}
+  audio{width:100%;margin-top:12px}
+  .rec-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#dc2626;margin-inline-end:7px;
+    animation:floaty 1s ease-in-out infinite}
+  footer{text-align:center;color:var(--muted);margin-top:48px}
+  footer .f-brand{font-family:"Aref Ruqaa",serif;font-size:1.5rem;color:var(--ink)}
+  .toast{position:fixed;inset-inline:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    margin:0 auto;max-width:460px;background:var(--ink);color:var(--bg);text-align:center;padding:13px 18px;
+    border-radius:14px;font-weight:800;opacity:0;pointer-events:none;transform:translateY(12px);
+    transition:opacity .25s,transform .25s;z-index:80}
+  .toast.show{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="هديتي HADYTI">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span><b>هديتي</b><small>HADYTI</small></span>
+    </a>
+    <nav class="navlinks" aria-label="أقسام هديتي">
+      <a href="#occasions">المناسبات</a>
+      <a href="#editor">اصنع كارتك</a>
+      <a href="#studio">الاستوديو</a>
+      <a href="#gift">اصنع هديتك</a>
+      <a href="#messages">الرسائل</a>
+      <a href="#business">الشركات والمدارس</a>
+      <a href="#pricing">الباقات</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span class="lbl-night">الوضع الليلي</span><span class="lbl-day">الوضع النهاري</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-in">
+      <div>
+        <p class="kicker">HADYTI – هديتي</p>
+        <h1 id="hero-h">اصنع مفاجأة <span class="hl">باسم من تحب</span></h1>
+        <p class="slogan">كل مناسبة لها حكاية… وكل حكاية باسم صاحبها. كارت شخصي، هدية رقمية، أو فيديو متحرك — صمّم وشارك في دقائق، من موبايلك.</p>
+        <div class="hero-cta">
+          <a class="btn gold" href="#editor">اصنع كارتك الآن</a>
+          <a class="btn ghost" href="#gift">اصنع هديتك</a>
+        </div>
+        <div class="hero-facts" aria-hidden="true">
+          <span>١٦ مناسبة</span><span>٩ تصميمات أصلية</span><span>صورة وفيديو وصوت</span><span>بدون تسجيل</span>
+        </div>
+      </div>
+      <div class="hero-cards" aria-hidden="true">
+        <div class="sample a"><span class="s-occ">بمناسبة العام الجديد</span><span class="s-head" style="color:#f2c94c">سنة جديدة سعيدة</span><span class="s-name">إلى أمي الحبيبة</span></div>
+        <div class="sample b"><span class="s-occ">بمناسبة عيد ميلادك</span><span class="s-head" style="color:#ffd9e8">عيد ميلاد سعيد</span><span class="s-name">إلى أحمد</span></div>
+        <div class="sample c"><span class="s-occ">بمناسبة النجاح والتفوق</span><span class="s-head" style="color:#a7e8c9">ألف مبروك</span><span class="s-name">إلى سارة</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trio">
+    <a href="#editor"><span class="no">١</span><h3>اصنع كارتك</h3>
+      <p>كارت شخصي بالاسم والصورة والعبارة التي تختارها، تنزّله صورة جاهزة للمشاركة. مجانًا.</p>
+      <span class="go">ابدأ التصميم ←</span></a>
+    <a href="#gift"><span class="no">٢</span><h3>اصنع هديتك</h3>
+      <p>تجربة مفاجأة كاملة: صندوق هدية يفتح، رسالة طويلة، عدّ تنازلي، وكارت خدش يكشف سرّك.</p>
+      <span class="go">جهّز المفاجأة ←</span></a>
+    <a href="#video"><span class="no">٣</span><h3>اصنع فيديو مفاجأتك</h3>
+      <p>حوّل الكارت إلى فيديو متحرك يظهر فيه الاسم بحركة جميلة، جاهز للإرسال واتساب.</p>
+      <span class="go">جرّب الحركة ←</span></a>
+  </div>
+
+  <section class="sec" id="occasions" aria-labelledby="h-occasions">
+    <div class="sec-head">
+      <h2 id="h-occasions">المناسبات الأكثر استخدامًا</h2>
+      <p>من عيد الميلاد إلى الاعتذار والمصالحة — اضغط أي مناسبة وسيُجهَّز الكارت بعبارات جاهزة تناسبها، ثم اكتب الاسم فقط.</p>
+    </div>
+    <label class="field" for="occSearch">ابحث عن مناسبة</label>
+    <input type="text" id="occSearch" placeholder="مثال: عيد، نجاح، مولود، اعتذار…" autocomplete="off" />
+    <div class="occ-grid" id="occGrid"></div>
+    <p class="empty-note" id="occEmpty" hidden>لا توجد مناسبة بهذا الاسم، جرّب كلمة أخرى.</p>
+  </section>
+
+  <section class="sec" id="editor" aria-labelledby="h-editor">
+    <div class="sec-head">
+      <h2 id="h-editor">مصنع الكروت الشخصية</h2>
+      <p>اختر المناسبة والتصميم والخط والألوان، أضف صورة صاحب المناسبة إن أحببت، وشاهد النتيجة فورًا.</p>
+    </div>
+    <div class="layout">
+      <div class="controls-col">
+        <section class="panel" aria-labelledby="h-occ">
+          <h3 id="h-occ"><span class="step-no">١</span>اختر المناسبة</h3>
+          <p class="hint">لكل مناسبة عبارات جاهزة بالعامية المصرية.</p>
+          <div class="chips" id="occChips"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-name">
+          <h3 id="h-name"><span class="step-no">٢</span>اكتب الأسماء وأضف صورة</h3>
+          <p class="hint">الاسم يظهر بخط كبير في قلب الكارت، والصورة تبقى على جهازك ولا تُرفع لأي مكان.</p>
+          <label class="field" for="nameInput">اسم من ستصله الهدية</label>
+          <input type="text" id="nameInput" placeholder="مثال: أمي الحبيبة، أحمد، أستاذ محمود" maxlength="40" autocomplete="off" />
+          <label class="field" for="senderInput">اسمك أنت (اختياري)</label>
+          <input type="text" id="senderInput" placeholder="مثال: محمد" maxlength="40" autocomplete="off" />
+          <label class="field" for="photoInput">صورة صاحب المناسبة (اختياري)</label>
+          <div class="file-row">
+            <label class="file-label">اختر صورة من جهازك
+              <input type="file" id="photoInput" accept="image/*" />
+            </label>
+            <button type="button" class="btn ghost small" id="photoRemove" hidden>إزالة الصورة</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-msg">
+          <h3 id="h-msg"><span class="step-no">٣</span>اختر العبارة أو اكتب عبارتك</h3>
+          <p class="hint">اضغط عبارة جاهزة، أو عدّل النص بنفسك في الخانة تحتها.</p>
+          <div class="phrases" id="phraseList"></div>
+          <button type="button" class="shuffle" id="shuffleBtn">عبارة أخرى على ذوقك</button>
+          <label class="field" for="msgInput">نص التهنئة</label>
+          <textarea id="msgInput" maxlength="220"></textarea>
+        </section>
+
+        <section class="panel" aria-labelledby="h-theme">
+          <h3 id="h-theme"><span class="step-no">٤</span>اختر التصميم والخط والألوان</h3>
+          <p class="hint">تسعة تصميمات أصلية، وثلاثة خطوط عربية، وألوانك الخاصة إن أردت.</p>
+          <div class="themes" id="themeGrid"></div>
+          <label class="field">خط الاسم والعنوان</label>
+          <div class="chips" id="fontChips"></div>
+          <label class="field">ألوانك الخاصة</label>
+          <div class="color-row">
+            <label>لون البداية<input type="color" id="colorFrom" value="#1b0f3d" /></label>
+            <label>لون النهاية<input type="color" id="colorTo" value="#8e2a5c" /></label>
+            <label>لون الاسم<input type="color" id="colorAccent" value="#f2c94c" /></label>
+          </div>
+          <div class="file-row" style="margin-top:12px">
+            <button type="button" class="btn ghost small" id="customReset">رجوع لألوان التصميم</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="preview-col">
+        <div class="preview-tools">
+          <button type="button" class="chip" id="animToggle" aria-pressed="false">تشغيل حركة الكارت</button>
+          <a class="chip" href="#video" style="text-decoration:none;display:inline-flex;align-items:center">تحويله إلى فيديو</a>
+        </div>
+        <div class="card-shell">
+          <div class="gcard" id="gcard" role="img" aria-label="معاينة بطاقة المعايدة">
+            <svg class="deco" id="decoSvg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+            <div class="big-year" id="bigYear" hidden></div>
+            <div class="frame"></div>
+            <div class="content">
+              <p class="occ" id="cardOcc"></p>
+              <p class="headline" id="cardHeadline"></p>
+              <div class="divider"><i></i></div>
+              <img class="photo" id="cardPhoto" alt="" hidden />
+              <p class="to">إلى</p>
+              <p class="name" id="cardName">أغلى الناس</p>
+              <p class="msg" id="cardMsg"></p>
+              <p class="from" id="cardFrom" hidden></p>
+              <p class="brandline">HADYTI – هديتي</p>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="downloadBtn">تنزيل الكارت صورة</button>
+          <button type="button" class="btn gold" id="videoBtn">تنزيل فيديو متحرك</button>
+          <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">إرسال النص واتساب</a>
+          <button type="button" class="btn ghost" id="copyBtn">نسخ نص التهنئة</button>
+        </div>
+        <p class="share-note">لإرسال الصورة أو الفيديو نفسه: نزّله أولًا ثم أرفقه في محادثة واتساب، أو زر واتساب يبعث نص التهنئة مباشرة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="trending" aria-labelledby="h-trending">
+    <div class="sec-head">
+      <h2 id="h-trending">تصميمات رائجة وأمثلة جاهزة</h2>
+      <p>اضغط أي مثال ليُطبَّق على كارتك فورًا، ثم غيّر الاسم فقط.</p>
+    </div>
+    <div class="ex-grid" id="exGrid"></div>
+    <div class="panel" style="margin-top:20px">
+      <h3>تصميمات مجانية لهذا الأسبوع</h3>
+      <p class="hint">ثلاثة تصميمات مختارة هذا الأسبوع — اضغط أي واحد لتجربته على كارتك.</p>
+      <div class="themes" id="freeGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="studio" aria-labelledby="h-studio">
+    <div class="sec-head">
+      <h2 id="h-studio">استوديو التصميم الذكي</h2>
+      <p>قل لنا طابع المفاجأة الذي تريده، وسيقترح الاستوديو التصميم والخط والعبارة المناسبة، ويحوّل جملتك البسيطة إلى تهنئة جميلة.</p>
+    </div>
+    <div class="grid2">
+      <section class="panel" aria-labelledby="h-mood">
+        <h3 id="h-mood">اختر طابع المفاجأة</h3>
+        <p class="hint">فخم، رومانسي، مضحك، بسيط، كرتوني، أو احتفالي صاخب.</p>
+        <div class="chips" id="moodChips"></div>
+        <div class="file-row" style="margin-top:16px">
+          <button type="button" class="btn primary small" id="studioSuggest">اقترح لي تصميمًا كاملًا</button>
+        </div>
+        <p class="hint" id="studioNote" style="margin:12px 0 0">الاقتراحات تعمل بقوالب ذكية داخل الصفحة. توليد صور جديدة بالذكاء الاصطناعي وإزالة خلفية الصور مرحلة لاحقة مدفوعة، ولن نعد بها قبل توفر خدمة مناسبة.</p>
+      </section>
+      <section class="panel" aria-labelledby="h-enhance">
+        <h3 id="h-enhance">حوّل جملتك إلى عبارة تهنئة</h3>
+        <p class="hint">اكتب ما في قلبك بكلمات بسيطة، وسنصيغه لك بصياغة أجمل بنفس الطابع المختار.</p>
+        <label class="field" for="simpleInput">جملتك البسيطة</label>
+        <input type="text" id="simpleInput" placeholder="مثال: وحشتني وعايز أشوفك مبسوط" maxlength="90" autocomplete="off" />
+        <div class="file-row" style="margin-top:14px">
+          <button type="button" class="btn primary small" id="enhanceBtn">صِغها لي وطبّقها على الكارت</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="sec" id="video" aria-labelledby="h-video">
+    <div class="sec-head">
+      <h2 id="h-video">اصنع فيديو مفاجأتك</h2>
+      <p>بدل صورة ثابتة: الاسم يظهر بحركة جميلة، والزخارف تتساقط حوله، في فيديو قصير جاهز للمشاركة على واتساب.</p>
+    </div>
+    <section class="panel">
+      <h3>اختر حركة الفيديو</h3>
+      <p class="hint">الحركة تظهر في المعاينة وفي الفيديو المنزَّل.</p>
+      <div class="chips" id="motionChips"></div>
+      <div class="file-row" style="margin-top:16px">
+        <button type="button" class="btn gold small" id="videoBtn2">تنزيل الفيديو المتحرك</button>
+        <button type="button" class="btn ghost small" id="animToggle2">معاينة الحركة على الكارت</button>
+      </div>
+      <p class="hint" style="margin:12px 0 0">الفيديو يُصنع على جهازك مباشرة بصيغة يقبلها متصفحك. إضافة موسيقى مرخصة مرحلة لاحقة، حتى لا نستخدم أي موسيقى دون ترخيص.</p>
+    </section>
+  </section>
+
+  <section class="sec" id="gift" aria-labelledby="h-gift">
+    <div class="sec-head">
+      <h2 id="h-gift">اصنع هدية رقمية كاملة</h2>
+      <p>جهّز مفاجأة لشخص تحبه: صندوق هدية يفتح بالضغط، رسالة من القلب، وعدّ تنازلي لموعد المناسبة. جرّبها هنا كما سيراها صاحبها.</p>
+    </div>
+    <div class="grid2">
+      <section class="panel" aria-labelledby="h-gift-form">
+        <h3 id="h-gift-form">بيانات المفاجأة</h3>
+        <p class="hint">تُملأ تلقائيًا من كارتك، وعدّلها كما تشاء.</p>
+        <label class="field" for="giftName">اسم صاحب الهدية</label>
+        <input type="text" id="giftName" maxlength="40" autocomplete="off" placeholder="مثال: خطيبتي، أمي، صديقي العزيز" />
+        <label class="field" for="giftMsg">رسالتك الطويلة</label>
+        <textarea id="giftMsg" maxlength="500" placeholder="اكتب ذكرياتك ومشاعرك…"></textarea>
+        <label class="field" for="giftDate">موعد المناسبة (للعدّ التنازلي)</label>
+        <input type="datetime-local" id="giftDate" />
+        <div class="file-row" style="margin-top:14px">
+          <button type="button" class="btn ghost small" id="giftFromCard">استخدم بيانات الكارت</button>
+          <button type="button" class="btn primary small" id="giftReset">أغلق الصندوق من جديد</button>
+        </div>
+        <p class="hint" style="margin:12px 0 0">رابط الهدية الخاص الذي يُرسل للشخص يحتاج حسابات وخادمًا، وهو المرحلة التالية في خطة هديتي. اليوم جرّب التجربة كاملة هنا، وابعث الكارت أو الفيديو.</p>
+      </section>
+      <section class="panel gift-stage" aria-labelledby="h-gift-preview">
+        <h3 id="h-gift-preview">تجربة صاحب الهدية</h3>
+        <p class="countdown" id="giftCountdown"></p>
+        <button type="button" class="gift-box" id="giftBox" aria-expanded="false" aria-label="افتح صندوق الهدية">
+          <span class="bow" aria-hidden="true"></span>
+          <span class="lid" aria-hidden="true"></span>
+          <span class="box" aria-hidden="true"></span>
+        </button>
+        <p class="hint" id="giftHint">اضغط الصندوق لفتح المفاجأة</p>
+        <div class="gift-reveal" id="giftReveal">
+          <div class="g-name" id="giftRevealName"></div>
+          <p class="g-msg" id="giftRevealMsg"></p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="sec" id="messages" aria-labelledby="h-messages">
+    <div class="sec-head">
+      <h2 id="h-messages">مولّد رسائل التهنئة والعبارات</h2>
+      <p>رسالة جاهزة لمناسبتك الحالية، باللهجة التي تختارها وبالطول المناسب — انسخها أو حوّلها إلى كارت بضغطة واحدة.</p>
+    </div>
+    <section class="panel">
+      <div class="grid3">
+        <div>
+          <label class="field" for="dialectSel">اللهجة</label>
+          <select id="dialectSel">
+            <option value="eg">المصرية</option>
+            <option value="gulf">الخليجية</option>
+            <option value="levant">الشامية</option>
+            <option value="fusha">الفصحى</option>
+          </select>
+        </div>
+        <div>
+          <label class="field" for="relationSel">الرسالة إلى</label>
+          <select id="relationSel">
+            <option value="friend">صديق</option>
+            <option value="mother">الأم</option>
+            <option value="father">الأب</option>
+            <option value="love">حبيب</option>
+            <option value="boss">المدير والزملاء</option>
+            <option value="formal">جهة رسمية / شركة</option>
+          </select>
+        </div>
+        <div>
+          <label class="field" for="lengthSel">طول الرسالة</label>
+          <select id="lengthSel">
+            <option value="short">قصيرة للواتساب</option>
+            <option value="long">طويلة ومؤثرة</option>
+          </select>
+        </div>
+      </div>
+      <label class="field" for="genOutput">رسالتك الجاهزة</label>
+      <textarea id="genOutput" maxlength="600"></textarea>
+      <div class="file-row" style="margin-top:14px">
+        <button type="button" class="btn primary small" id="genBtn">ولّد رسالة أخرى</button>
+        <button type="button" class="btn ghost small" id="genCopy">نسخ الرسالة</button>
+        <button type="button" class="btn gold small" id="genToCard">حوّلها إلى كارت</button>
+      </div>
+    </section>
+  </section>
+
+  <section class="sec" id="surprises" aria-labelledby="h-surprises">
+    <div class="sec-head">
+      <h2 id="h-surprises">قسم المفاجآت والألعاب</h2>
+      <p>كارت خدش يكشف رسالتك، وعجلة حظ تختار لك أمنية — مفاجآت صغيرة تجعل التهنئة لعبة.</p>
+    </div>
+    <div class="grid2">
+      <section class="panel" aria-labelledby="h-scratch">
+        <h3 id="h-scratch">كارت الخدش</h3>
+        <p class="hint">اخدش بإصبعك أو بالفأرة لتكشف الرسالة المخبأة، وهي عبارة كارتك الحالية.</p>
+        <div class="scratch-wrap">
+          <div class="scratch-under">
+            <b id="scratchName">أغلى الناس</b>
+            <span id="scratchMsg"></span>
+          </div>
+          <canvas id="scratchCanvas" width="640" height="360" aria-label="منطقة خدش لكشف الرسالة"></canvas>
+        </div>
+        <div class="file-row" style="margin-top:14px">
+          <button type="button" class="btn ghost small" id="scratchReset">غطِّ الرسالة من جديد</button>
+        </div>
+      </section>
+      <section class="panel wheel-wrap" aria-labelledby="h-wheel">
+        <h3 id="h-wheel">عجلة حظ التهنئة</h3>
+        <p class="hint">دوّر العجلة ودع الحظ يختار أمنية صاحب المناسبة.</p>
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <div class="wheel" id="wheel" aria-hidden="true"></div>
+        <p class="wheel-result" id="wheelResult">اضغط «دوّر العجلة» لتبدأ</p>
+        <div class="file-row" style="justify-content:center">
+          <button type="button" class="btn primary small" id="wheelSpin">دوّر العجلة</button>
+          <button type="button" class="btn gold small" id="wheelToCard" hidden>ضع الأمنية على الكارت</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="sec" id="voice" aria-labelledby="h-voice">
+    <div class="sec-head">
+      <h2 id="h-voice">كروت صوتية وشخصية</h2>
+      <p>سجّل تهنئتك بصوتك وابعثها مع الكارت، أو دع الجهاز يقرأ نص التهنئة بصوت عربي.</p>
+    </div>
+    <div class="grid2">
+      <section class="panel" aria-labelledby="h-record">
+        <h3 id="h-record">سجّل صوتك</h3>
+        <p class="hint">التسجيل يبقى على جهازك، تنزّله ملفًا صوتيًا وترفقه مع الكارت في واتساب.</p>
+        <p id="recStatus" aria-live="polite">جاهز للتسجيل متى ضغطت الزر.</p>
+        <div class="file-row">
+          <button type="button" class="btn primary small" id="recBtn">ابدأ التسجيل</button>
+          <a class="btn ghost small" id="recDownload" href="#" download="تهنئة-صوتية.webm" hidden>تنزيل التسجيل</a>
+        </div>
+        <audio id="recAudio" controls hidden></audio>
+      </section>
+      <section class="panel" aria-labelledby="h-tts">
+        <h3 id="h-tts">اسمع نص التهنئة</h3>
+        <p class="hint">يقرأ الجهاز عبارة كارتك الحالية بصوت عربي إن توفر على جهازك.</p>
+        <div class="file-row">
+          <button type="button" class="btn primary small" id="ttsBtn">اقرأ التهنئة بصوت عالٍ</button>
+          <button type="button" class="btn ghost small" id="ttsStop">إيقاف القراءة</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="sec" id="calendar" aria-labelledby="h-calendar">
+    <div class="sec-head">
+      <h2 id="h-calendar">تقويم المناسبات والتذكير</h2>
+      <p>سجّل أعياد ميلاد أحبابك وذكرى زواجك وخطوبتك، ونزّل ملف تقويم يذكّرك قبل المناسبة بيوم على هاتفك.</p>
+    </div>
+    <section class="panel">
+      <div class="grid3">
+        <div>
+          <label class="field" for="remName">اسم صاحب المناسبة</label>
+          <input type="text" id="remName" maxlength="40" autocomplete="off" placeholder="مثال: أمي، أحمد، ذكرى زواجنا" />
+        </div>
+        <div>
+          <label class="field" for="remType">نوع المناسبة</label>
+          <select id="remType">
+            <option>عيد ميلاد</option><option>ذكرى زواج</option><option>ذكرى خطوبة</option>
+            <option>عيد الأم</option><option>عيد الأب</option><option>مناسبة أخرى</option>
+          </select>
+        </div>
+        <div>
+          <label class="field" for="remDate">التاريخ</label>
+          <input type="date" id="remDate" />
+        </div>
+      </div>
+      <div class="file-row" style="margin-top:16px">
+        <button type="button" class="btn primary small" id="remAdd">أضف إلى قائمتي</button>
+        <button type="button" class="btn gold small" id="remDownloadAll" hidden>تنزيل كل التذكيرات ملف تقويم</button>
+      </div>
+      <div id="remList"></div>
+      <p class="hint" style="margin:14px 0 0">القائمة تعيش في هذه الجلسة فقط؛ ملف التقويم المنزَّل هو ما يحفظ التذكير على هاتفك. الحسابات والإشعارات التلقائية مرحلة لاحقة تحتاج خادمًا.</p>
+    </section>
+  </section>
+
+  <section class="sec" id="market" aria-labelledby="h-market">
+    <div class="sec-head">
+      <h2 id="h-market">سوق المصممين والمبدعين</h2>
+      <p>هديتي تُبنى لتكون سوقًا رقميًا: المصمم يرفع قوالبه، والمستخدم يشتري التصميم، والمصمم يحصل على نسبة والمنصة على عمولة. هذه مجموعات تصميماتنا الأصلية الحالية، وباب الانضمام مفتوح للمصممين من الآن.</p>
+    </div>
+    <div class="grid2">
+      <section class="panel" aria-labelledby="h-collections">
+        <h3 id="h-collections">مجموعات التصميمات</h3>
+        <p class="hint">اضغط أي مجموعة لتجربتها على كارتك.</p>
+        <div class="themes" id="marketGrid"></div>
+      </section>
+      <section class="panel" aria-labelledby="h-join">
+        <h3 id="h-join">انضم كمصمم</h3>
+        <p class="hint">اكتب بياناتك وانسخ طلب الانضمام جاهزًا للإرسال. رفع القوالب والبيع ونسب الأرباح تُفعَّل مع الحسابات والدفع.</p>
+        <label class="field" for="designerName">اسمك</label>
+        <input type="text" id="designerName" maxlength="50" autocomplete="off" placeholder="اسم المصمم" />
+        <label class="field" for="designerStyle">أسلوبك الفني</label>
+        <input type="text" id="designerStyle" maxlength="80" autocomplete="off" placeholder="مثال: خط عربي، ألوان مائية، كرتوني للأطفال" />
+        <label class="field" for="designerLink">رابط أعمالك (اختياري)</label>
+        <input type="text" id="designerLink" maxlength="120" autocomplete="off" placeholder="رابط معرض أعمالك" />
+        <div class="file-row" style="margin-top:14px">
+          <button type="button" class="btn primary small" id="designerCopy">انسخ طلب الانضمام</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="sec" id="business" aria-labelledby="h-business">
+    <div class="sec-head">
+      <h2 id="h-business">خدمات الشركات والمدارس والسناتر</h2>
+      <p>كروت وشهادات باسم مؤسستك وشعارها: تهنئة الموظفين، شهادات تقدير ومشاركة، كروت نجاح للطلاب، بطاقات شكر للعملاء، ودعوات الفعاليات.</p>
+    </div>
+    <div class="grid2">
+      <section class="panel" aria-labelledby="h-biz-list">
+        <h3 id="h-biz-list">ماذا نقدّم لمؤسستك؟</h3>
+        <ul class="tick-list">
+          <li>كروت تهنئة تحمل اسم الشركة أو المدرسة وشعارها</li>
+          <li>شهادات تقدير ومشاركة ونجاح بأسماء الطلاب والموظفين</li>
+          <li>تهنئة جماعية بأعياد الميلاد والمناسبات الدينية والاجتماعية</li>
+          <li>دعوات إلكترونية للفعاليات والاحتفالات</li>
+          <li>باقات مناسبات سنوية تُجهَّز مرة وتُستخدم طول العام</li>
+        </ul>
+      </section>
+      <section class="panel" aria-labelledby="h-biz-form">
+        <h3 id="h-biz-form">جهّز طلب مؤسستك</h3>
+        <p class="hint">اختر الخدمة والعدد، وانسخ طلبًا جاهزًا للإرسال.</p>
+        <label class="field" for="bizOrg">اسم المؤسسة</label>
+        <input type="text" id="bizOrg" maxlength="60" autocomplete="off" placeholder="مثال: مدرسة النور، شركة الأفق" />
+        <label class="field" for="bizService">الخدمة المطلوبة</label>
+        <select id="bizService">
+          <option>كروت تهنئة باسم المؤسسة</option>
+          <option>شهادات تقدير ومشاركة</option>
+          <option>كروت نجاح للطلاب</option>
+          <option>بطاقات شكر للعملاء</option>
+          <option>دعوات مناسبات وفعاليات</option>
+          <option>باقة مناسبات سنوية كاملة</option>
+        </select>
+        <label class="field" for="bizCount">عدد الكروت أو الشهادات تقريبًا</label>
+        <input type="number" id="bizCount" min="1" max="100000" placeholder="مثال: ٢٠٠" />
+        <div class="file-row" style="margin-top:14px">
+          <button type="button" class="btn primary small" id="bizCopy">انسخ طلب المؤسسة</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing" aria-labelledby="h-pricing">
+    <div class="sec-head">
+      <h2 id="h-pricing">باقات هديتي</h2>
+      <p>الكروت الأساسية مجانية دائمًا. هذه أسعار اختبارية مقترحة للإطلاق، نختبر بها استعداد العملاء للدفع قبل تثبيتها — والدفع الإلكتروني لم يُفعَّل بعد، فاختر باقتك وانسخ طلب اهتمامك.</p>
+    </div>
+    <div class="price-grid">
+      <article class="price-card">
+        <span class="badge">لمناسبة واحدة</span>
+        <h3>الكارت المميز</h3>
+        <p class="amount">١٠–٣٠ جنيهًا</p>
+        <p>تصميمات حصرية بجودة أعلى، خطوط وألوان إضافية، وصورة صاحب المناسبة داخل التصميم.</p>
+        <button type="button" class="btn ghost small order-btn" data-service="الكارت المميز (١٠–٣٠ جنيهًا)">انسخ طلب الاهتمام</button>
+      </article>
+      <article class="price-card featured">
+        <span class="badge">الأكثر مفاجأة</span>
+        <h3>فيديو التهنئة</h3>
+        <p class="amount">٣٠–٧٥ جنيهًا</p>
+        <p>فيديو شخصي متحرك بحركات أغنى ومؤثرات ذهبية وورود وقلوب، جاهز للمشاركة.</p>
+        <button type="button" class="btn primary small order-btn" data-service="فيديو التهنئة (٣٠–٧٥ جنيهًا)">انسخ طلب الاهتمام</button>
+      </article>
+      <article class="price-card">
+        <span class="badge">تجربة كاملة</span>
+        <h3>صفحة الهدية الشخصية</h3>
+        <p class="amount">٤٩–١٤٩ جنيهًا</p>
+        <p>رابط مفاجأة مخصص بصور وذكريات ورسالة طويلة وعدّ تنازلي وأسئلة تفاعلية.</p>
+        <button type="button" class="btn ghost small order-btn" data-service="صفحة الهدية الشخصية (٤٩–١٤٩ جنيهًا)">انسخ طلب الاهتمام</button>
+      </article>
+      <article class="price-card">
+        <span class="badge">اشتراك شهري</span>
+        <h3>Premium</h3>
+        <p class="amount">٧٩–١٤٩ جنيهًا</p>
+        <p>كل التصميمات والفيديوهات وصفحات الهدايا، مع تقويم مناسبات وتذكير ذكي.</p>
+        <button type="button" class="btn ghost small order-btn" data-service="اشتراك Premium (٧٩–١٤٩ جنيهًا شهريًا)">انسخ طلب الاهتمام</button>
+      </article>
+    </div>
+    <p class="share-note">خدمات الشركات والمدارس تُسعَّر حسب حجم الخدمة. ومصادر دخل لاحقة في الخطة: عمولة سوق المصممين، باقات المناسبات، الطباعة عبر شريك، والدعوات الإلكترونية المدفوعة.</p>
+  </section>
+
+  <section class="sec" id="roadmap" aria-labelledby="h-roadmap">
+    <div class="sec-head">
+      <h2 id="h-roadmap">خطة بناء هديتي</h2>
+      <p>رؤيتنا كاملة من البداية، ونبنّيها مرحلة فوق مرحلة دون كسر ما يعمل. هذا ما هو متاح اليوم بصدق، وما يأتي بعده.</p>
+    </div>
+    <div class="road">
+      <div class="road-row"><span class="phase">١</span><div><b>الواجهة ومصنع الكروت</b> — <span>١٦ مناسبة وتصميمات أصلية</span></div><span class="status now">متاح الآن</span></div>
+      <div class="road-row"><span class="phase">٢</span><div><b>محرر الأسماء والرسائل والألوان والخطوط والصورة</b></div><span class="status now">متاح الآن</span></div>
+      <div class="road-row"><span class="phase">٣</span><div><b>تنزيل الكارت صورة وفيديو متحرك ومشاركته</b></div><span class="status now">متاح الآن</span></div>
+      <div class="road-row"><span class="phase">٤</span><div><b>صفحات الهدايا والمفاجآت</b> — <span>التجربة التفاعلية هنا، ورابط الهدية الخاص بعدها</span></div><span class="status next">بدأنا به</span></div>
+      <div class="road-row"><span class="phase">٥</span><div><b>الفيديو والصوت</b> — <span>تسجيل صوتك وقراءة التهنئة، والموسيقى المرخصة لاحقًا</span></div><span class="status next">بدأنا به</span></div>
+      <div class="road-row"><span class="phase">٦</span><div><b>الحسابات وتقويم المناسبات والإشعارات</b> — <span>اليوم ملف تقويم لهاتفك</span></div><span class="status server">يحتاج خادمًا</span></div>
+      <div class="road-row"><span class="phase">٧</span><div><b>الدفع والاشتراكات</b> — <span>بمزود دفع مناسب قبل أي بيع</span></div><span class="status server">يحتاج مزود دفع</span></div>
+      <div class="road-row"><span class="phase">٨</span><div><b>سوق المصممين وحسابات الشركات</b> — <span>رفع قوالب وعمولات وإدارة مناسبات</span></div><span class="status server">يحتاج حسابات ودفعًا</span></div>
+      <div class="road-row"><span class="phase">٩</span><div><b>اللغات والتوسع العربي والعالمي</b></div><span class="status next">التالي</span></div>
+    </div>
+    <h3 style="margin:26px 0 12px;font-weight:900">أفكار محفوظة في رؤية هديتي</h3>
+    <div class="idea-chips">
+      <span>كارت من المستقبل</span><span>كارت سري بكلمة مرور</span><span>كارت جماعي من الأصدقاء</span>
+      <span>هدية برمز QR على هدية حقيقية</span><span>صندوق الذكريات</span><span>كارت حسب شخصية المستلم</span>
+      <span>مفاجأة مجهولة حتى وقت الكشف</span><span>بطاقة اعتذار تفاعلية</span><span>كارت مغامرة للأطفال</span>
+      <span>بطاقة دعوة ذكية بتأكيد الحضور</span><span>بطاقة شكر بعد الشراء للمتاجر</span>
+    </div>
+  </section>
+
+  <section class="sec" id="feedback" aria-labelledby="h-feedback">
+    <div class="sec-head">
+      <h2 id="h-feedback">رأيك يبني هديتي</h2>
+      <p>هديتي في بدايتها، وأول آراء حقيقية ستكون من مستخدميها الأوائل. اكتب ما أعجبك وما تتمنى رؤيته، وانسخ رأيك جاهزًا للإرسال.</p>
+    </div>
+    <section class="panel">
+      <label class="field" for="feedbackText">رأيك أو فكرتك</label>
+      <textarea id="feedbackText" maxlength="600" placeholder="مثال: عجبني كارت عيد الميلاد، وأتمنى تصميمات للأطفال أكثر…"></textarea>
+      <div class="file-row" style="margin-top:14px">
+        <button type="button" class="btn primary small" id="feedbackCopy">انسخ رأيي</button>
+      </div>
+    </section>
+  </section>
+
+  <footer>
+    <div class="f-brand">HADYTI – هديتي</div>
+    <p>كل مناسبة لها حكاية… وكل حكاية باسم صاحبها.<br />من كارت تهنئة إلى اقتصاد الهدايا الرقمية — صُنعت بحب في مصر.</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---- dark / light mode (defaults to the device setting) ---- */
+  var rootEl = document.documentElement, themeBtn = $("themeToggle");
+  var systemDark = window.matchMedia("(prefers-color-scheme: dark)"), manualTheme = false;
+  function applyTheme(dark){
+    rootEl.setAttribute("data-theme", dark ? "dark" : "light");
+    themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+    themeBtn.setAttribute("aria-label", dark ? "التبديل إلى الوضع النهاري" : "التبديل إلى الوضع الليلي");
+  }
+  applyTheme(systemDark.matches);
+  themeBtn.addEventListener("click", function(){
+    manualTheme = true;
+    applyTheme(rootEl.getAttribute("data-theme") !== "dark");
+  });
+  if(systemDark.addEventListener){
+    systemDark.addEventListener("change", function(e){ if(!manualTheme) applyTheme(e.matches); });
+  }
+
+  var now = new Date();
+  var NEW_YEAR = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
+
+  var OCCASIONS = [
+    { id:"birthday", label:"عيد ميلاد", occ:"بمناسبة عيد ميلادك", headline:"عيد ميلاد سعيد", phrases:[
+      "كل سنة وإنت طيب وعقبال ألف سنة في صحة وسعادة، وتفضل دايمًا منوّر حياتنا.",
+      "عيد ميلاد سعيد يا أغلى الناس، ربنا يبارك في عمرك ويحقق لك كل أحلامك.",
+      "سنة حلوة يا جميل، يارب أيامك كلها فرح ونجاح وضحك من القلب."]},
+    { id:"eid-fitr", label:"عيد الفطر", occ:"بمناسبة عيد الفطر المبارك", headline:"عيد فطر مبارك", phrases:[
+      "عيد فطر مبارك، تقبل الله منا ومنكم صالح الأعمال، وكل سنة وإنت وأهلك بخير.",
+      "كل سنة وإنت طيب بمناسبة عيد الفطر، يارب عيدك فرحة وبيتك عامر بالحب.",
+      "بعد شهر من الطاعة، جالك العيد بفرحته. عيدك مبارك يا غالي."]},
+    { id:"eid-adha", label:"عيد الأضحى", occ:"بمناسبة عيد الأضحى المبارك", headline:"عيد أضحى مبارك", phrases:[
+      "عيد أضحى مبارك، ربنا يتقبل منك ويعوده عليك بالخير والبركات.",
+      "كل سنة وإنت طيب، يارب أيامك كلها أعياد وقلبك دايمًا مطمئن.",
+      "بمناسبة عيد الأضحى المبارك، أتمنى لك عيدًا سعيدًا مليئًا بالفرح واللمة الحلوة."]},
+    { id:"ramadan", label:"رمضان", occ:"بمناسبة شهر رمضان المبارك", headline:"رمضان كريم", phrases:[
+      "رمضان كريم، ربنا يتقبل منك الصيام والقيام ويعوده عليك بالخير والبركات.",
+      "كل سنة وإنت طيب بمناسبة شهر رمضان المبارك، يارب يكون شهر فرج وسعادة.",
+      "أهلًا بشهر الخير، ربنا يجعله بداية لكل جميل في حياتك."]},
+    { id:"newyear", label:"رأس السنة", occ:"بمناسبة العام الجديد " + NEW_YEAR, headline:"سنة جديدة سعيدة", bigYear:String(NEW_YEAR), phrases:[
+      "سنة جديدة سعيدة عليك، مليانة صحة وستر وراحة بال، وتحقق فيها كل اللي بتتمناه.",
+      "كل سنة وإنت طيب، ويارب " + NEW_YEAR + " تبقى سنة الفرج والخير عليك وعلى أهلك.",
+      "من قلبي أتمنى لك سنة أجمل من اللي فاتت، وضحكة ما تفارقش وشك أبدًا."]},
+    { id:"mother", label:"عيد الأم", occ:"بمناسبة عيد الأم", headline:"عيد أم سعيد", phrases:[
+      "كل سنة وإنتِ طيبة يا ست الحبايب، ربنا يخليكي لينا ويديكي الصحة وطولة العمر.",
+      "يا أغلى من روحي، دعواتك هي سر نجاحي، ربنا ما يحرمنا منك أبدًا.",
+      "مهما قلت مش هوفيكي حقك، كل سنة وإنتِ النور اللي منوّر حياتنا."]},
+    { id:"father", label:"عيد الأب", occ:"بمناسبة عيد الأب", headline:"عيد أب سعيد", phrases:[
+      "كل سنة وإنت طيب يا أبي، ربنا يبارك في عمرك وصحتك ويخليك سند لينا دايمًا.",
+      "يا صاحب الفضل الأول، تعبك علينا عمره ما بيتنسي. عيد أب سعيد يا غالي.",
+      "ربنا يديك الصحة وطولة العمر، وتفضل دايمًا ضهرنا وأماننا."]},
+    { id:"success", label:"نجاح وتخرج", occ:"بمناسبة النجاح والتفوق", headline:"ألف مبروك", phrases:[
+      "ألف مبروك النجاح، تعبك ما راحش على الفاضي، ومن نجاح لنجاح أكبر إن شاء الله.",
+      "مبروك يا بطل، رفعت راسنا كلنا، ودي بس بداية المشوار.",
+      "فرحتنا بيك ما تتوصفش، ربنا يوفقك في اللي جاي ويكتب لك الخير دايمًا."]},
+    { id:"wedding", label:"خطوبة وزفاف", occ:"بمناسبة الخطوبة والزفاف", headline:"بارك الله لكما", phrases:[
+      "ألف مبروك، ربنا يتمم بخير ويجعل أيامكم كلها فرح وسعادة ومودة.",
+      "بارك الله لكما وبارك عليكما وجمع بينكما في خير، وعقبال الفرحة الكبيرة.",
+      "من قلبي أتمنى لكم حياة مليانة حب وستر وضحك، ألف مبروك يا أغلى الناس."]},
+    { id:"newborn", label:"المولود الجديد", occ:"بمناسبة المولود الجديد", headline:"أهلًا بأجمل مولود", phrases:[
+      "ألف مبروك المولود الجديد، ربنا يجعله من الصالحين ويبارك لكم فيه.",
+      "نورت الدنيا بقدوم أجمل هدية، ربنا يحفظه ويجعله قرة عين لكم.",
+      "مبروك يا أغلى الناس، يارب يتربى في عزكم وتشوفوه أحسن الناس."]},
+    { id:"getwell", label:"الشفاء والسلامة", occ:"بمناسبة الشفاء والعودة بالسلامة", headline:"ألف سلامة عليك", phrases:[
+      "ألف سلامة عليك، ربنا يتم شفاك على خير وترجع لنا بألف صحة وعافية.",
+      "وحشتنا ضحكتك، يارب تقوم بالسلامة وترجع تنوّر مكانك من تاني.",
+      "ربنا يطمنا عليك ويشفيك شفاءً لا يغادر سقمًا، ألف سلامة يا غالي."]},
+    { id:"apology", label:"اعتذار ومصالحة", occ:"رسالة من القلب", headline:"أنا آسف من قلبي", phrases:[
+      "أنا آسف من قلبي، مكانتك عندي أكبر من أي خلاف، سامحني وخلينا نبدأ من جديد.",
+      "غلطت في حقك وده مش قصدي أبدًا، وحشتني ووحشني كلامنا. أنا آسف.",
+      "الدنيا من غير رضاك ناقصة، سامحني يا أغلى الناس وخلّي اللي فات ورا ضهرنا."]},
+    { id:"love", label:"حب وصداقة", occ:"لأغلى الناس على قلبي", headline:"وجودك أجمل هدية", phrases:[
+      "وجودك في حياتي أجمل هدية، ربنا ما يحرمني منك ولا من ضحكتك أبدًا.",
+      "إنت مش بس صديق، إنت أخ وسند وضحكة في عز التعب. ربنا يخليك ليا.",
+      "كل يوم معاك بيعلّمني إن الحب الحقيقي راحة وأمان، بحبك يا أغلى الناس."]},
+    { id:"thanks", label:"شكر وتقدير", occ:"بكل الشكر والتقدير", headline:"شكرًا من القلب", phrases:[
+      "شكرًا من القلب على كل اللي عملته عشاني، جميلك عمره ما هيتنسي.",
+      "كلمات الشكر قليلة قدام كرمك ووقفتك جنبي، ربنا يجازيك كل خير.",
+      "تقديري ليك مالوش حدود، شكرًا إنك دايمًا موجود وقت ما أحتاجك."]},
+    { id:"promotion", label:"ترقية ووظيفة جديدة", occ:"بمناسبة الترقية والوظيفة الجديدة", headline:"ألف مبروك الترقية", phrases:[
+      "ألف مبروك الترقية، تستاهلها عن جدارة، ومن نجاح لنجاح أكبر إن شاء الله.",
+      "مبروك الوظيفة الجديدة، ربنا يوفقك ويفتح لك أبواب الرزق والخير.",
+      "تعبك واجتهادك وصّلوك لمكانك الصح، ألف مبروك يا بطل وعقبال أعلى المناصب."]},
+    { id:"teacher", label:"للمدرسين والطلاب", occ:"بكل الحب والتقدير", headline:"شكرًا يا أستاذنا", phrases:[
+      "شكرًا يا أستاذنا على تعبك وصبرك معانا، فضلك علينا عمره ما هيتنسي.",
+      "إلى من علّمنا وربّانا قبل ما يدرّسنا، كل سنة وحضرتك طيب وبخير.",
+      "ألف مبروك يا بطل، تفوقك فخر لينا كلنا، ومن نجاح لنجاح أكبر."]}
+  ];
+
+  var THEMES = [
+    { id:"midnight", label:"ليلي ذهبي", from:"#0b1035", to:"#2b1a5e", accent:"#f2c94c", deco:"stars" },
+    { id:"rose", label:"وردي ناعم", from:"#8e2a5c", to:"#e56b9f", accent:"#ffd9e8", deco:"flowers" },
+    { id:"emerald", label:"زمردي", from:"#04382c", to:"#0e7a5f", accent:"#a7e8c9", deco:"diamonds" },
+    { id:"sky", label:"سماوي", from:"#0d3b8c", to:"#2f9be8", accent:"#cdeffd", deco:"balloons" },
+    { id:"violet", label:"بنفسجي احتفالي", from:"#3b1470", to:"#8b3fd9", accent:"#e6ccff", deco:"confetti" },
+    { id:"crimson", label:"أحمر دافئ", from:"#5e0f1d", to:"#c22f4a", accent:"#ffd3da", deco:"hearts" },
+    { id:"teal-night", label:"ليلي فيروزي", from:"#022c33", to:"#0e7490", accent:"#a5f3fc", deco:"stars" },
+    { id:"sunset", label:"غروب دافئ", from:"#7c2d12", to:"#ea580c", accent:"#ffedd5", deco:"flowers" },
+    { id:"royal", label:"ملكي فخم", from:"#1e1b4b", to:"#6d28d9", accent:"#fde68a", deco:"diamonds" }
+  ];
+
+  var FONTS = [
+    { id:"ruqaa", label:"رقعة أنيق", family:"'Aref Ruqaa', serif" },
+    { id:"amiri", label:"أميري فخم", family:"'Amiri', serif" },
+    { id:"cairo", label:"قاهري عصري", family:"'Cairo', sans-serif" }
+  ];
+
+  var state = { occ:4, theme:0, phrase:0, font:0, name:"", sender:"",
+    msg:OCCASIONS[4].phrases[0], custom:null, photoImg:null, photoUrl:"", motion:"confetti" };
+
+  var occChips=$("occChips"), occGrid=$("occGrid"), phraseList=$("phraseList"), themeGrid=$("themeGrid"),
+      fontChips=$("fontChips"), nameInput=$("nameInput"), senderInput=$("senderInput"), msgInput=$("msgInput"),
+      gcard=$("gcard"), decoSvg=$("decoSvg"), bigYear=$("bigYear"), cardPhoto=$("cardPhoto");
+
+  function toast(text){
+    var t=$("toast"); t.textContent=text; t.classList.add("show");
+    clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove("show"); }, 3400);
+  }
+  function copyText(text, doneMsg){
+    function done(){ toast(doneMsg || "اتنسخ النص"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+  function fallbackCopy(text){
+    var ta=document.createElement("textarea"); ta.value=text;
+    ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    ta.remove();
+  }
+  function currentOcc(){ return OCCASIONS[state.occ]; }
+  function currentTheme(){
+    var base=THEMES[state.theme];
+    if(!state.custom) return base;
+    return { id:base.id, label:base.label, deco:base.deco,
+      from:state.custom.from, to:state.custom.to, accent:state.custom.accent };
+  }
+  function displayName(){ return state.name.trim() || "أغلى الناس"; }
+  function greetingText(){
+    return currentOcc().headline+" يا "+displayName()+"\n"+state.msg+
+      (state.sender.trim() ? "\nمن: "+state.sender.trim() : "");
+  }
+
+  /* deterministic decoration layout, shared by preview + canvas export */
+  function mulberry(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  function decoItems(theme){
+    var rnd=mulberry(theme.id.length*7919 + theme.deco.length*131), items=[], i;
+    for(i=0;i<46;i++) items.push({ x:rnd(), y:rnd(), s:.5+rnd(), r:rnd()*360, a:.25+rnd()*.65 });
+    return items;
+  }
+  function svgDeco(theme){
+    var out="";
+    decoItems(theme).forEach(function(it){
+      var x=(it.x*400).toFixed(1), y=(it.y*500).toFixed(1), s=it.s, op=it.a.toFixed(2);
+      if(theme.deco==="stars"){
+        var r=(7*s).toFixed(1);
+        out+='<path d="M0,-'+r+' L'+(r*.28)+',-'+(r*.28)+' L'+r+',0 L'+(r*.28)+','+(r*.28)+' L0,'+r+' L-'+(r*.28)+','+(r*.28)+' L-'+r+',0 L-'+(r*.28)+',-'+(r*.28)+' Z" transform="translate('+x+' '+y+')" fill="'+theme.accent+'" opacity="'+op+'"/>';
+      } else if(theme.deco==="flowers"){
+        var p="";
+        for(var k=0;k<5;k++){ var ang=k*72*Math.PI/180;
+          p+='<circle cx="'+(Math.cos(ang)*6*s).toFixed(1)+'" cy="'+(Math.sin(ang)*6*s).toFixed(1)+'" r="'+(5.4*s).toFixed(1)+'"/>'; }
+        out+='<g transform="translate('+x+' '+y+') rotate('+it.r.toFixed(0)+')" fill="'+theme.accent+'" opacity="'+(op*.8)+'">'+p+'<circle r="'+(3*s).toFixed(1)+'" fill="#fff"/></g>';
+      } else if(theme.deco==="diamonds"){
+        var d=(8*s).toFixed(1);
+        out+='<rect x="'+(-d/2)+'" y="'+(-d/2)+'" width="'+d+'" height="'+d+'" rx="2" transform="translate('+x+' '+y+') rotate(45)" fill="none" stroke="'+theme.accent+'" stroke-width="1.6" opacity="'+op+'"/>';
+      } else if(theme.deco==="balloons"){
+        out+='<g transform="translate('+x+' '+y+')" opacity="'+op+'"><ellipse rx="'+(9*s).toFixed(1)+'" ry="'+(11*s).toFixed(1)+'" fill="'+theme.accent+'"/><path d="M0 '+(11*s).toFixed(1)+' q '+(4*s).toFixed(1)+' '+(8*s).toFixed(1)+' 0 '+(16*s).toFixed(1)+'" stroke="#fff" fill="none" stroke-width="1.2"/></g>';
+      } else if(theme.deco==="confetti"){
+        out+='<rect x="'+(-5*s).toFixed(1)+'" y="'+(-2*s).toFixed(1)+'" width="'+(10*s).toFixed(1)+'" height="'+(4*s).toFixed(1)+'" rx="2" transform="translate('+x+' '+y+') rotate('+it.r.toFixed(0)+')" fill="'+theme.accent+'" opacity="'+op+'"/>';
+      } else {
+        var h=(9*s).toFixed(1);
+        out+='<path d="M0 '+(h*.85)+' C '+(-h*1.15)+' '+(-h*.1)+' '+(-h*.55)+' '+(-h*1.05)+' 0 '+(-h*.4)+' C '+(h*.55)+' '+(-h*1.05)+' '+(h*1.15)+' '+(-h*.1)+' 0 '+(h*.85)+' Z" transform="translate('+x+' '+y+')" fill="'+theme.accent+'" opacity="'+op+'"/>';
+      }
+    });
+    return out;
+  }
+
+  function renderOccGrid(filter){
+    var q=(filter||"").trim(), shown=0;
+    occGrid.innerHTML=OCCASIONS.map(function(o,i){
+      if(q && (o.label+" "+o.headline+" "+o.occ).indexOf(q)===-1) return "";
+      shown++;
+      var t=THEMES[i%THEMES.length];
+      return '<button type="button" class="occ-card" data-occ-card="'+i+'" aria-pressed="'+(i===state.occ)+'" '+
+        'style="background:linear-gradient(150deg,'+t.from+','+t.to+')"><b>'+o.label+'</b><span>'+o.headline+'</span>'+
+        '<span class="use">اصنع كارتك</span></button>';
+    }).join("");
+    $("occEmpty").hidden = shown>0;
+  }
+  function renderChips(){
+    occChips.innerHTML=OCCASIONS.map(function(o,i){
+      return '<button type="button" class="chip" data-occ="'+i+'" aria-pressed="'+(i===state.occ)+'">'+o.label+'</button>';
+    }).join("");
+  }
+  function renderPhrases(){
+    phraseList.innerHTML=currentOcc().phrases.map(function(p,i){
+      return '<button type="button" class="phrase" data-phrase="'+i+'" aria-pressed="'+(i===state.phrase && state.msg===p)+'">'+p+'</button>';
+    }).join("");
+  }
+  function themeButtons(list, attr){
+    return list.map(function(t){
+      var i=THEMES.indexOf(t);
+      return '<button type="button" class="theme" '+attr+'="'+i+'" aria-pressed="'+(i===state.theme)+'" aria-label="تصميم '+t.label+'" '+
+        'style="background:linear-gradient(150deg,'+t.from+','+t.to+')"><span>'+t.label+'</span></button>';
+    }).join("");
+  }
+  function renderThemes(){
+    themeGrid.innerHTML=themeButtons(THEMES,"data-theme-idx");
+    $("freeGrid").innerHTML=themeButtons([THEMES[0],THEMES[1],THEMES[2]],"data-theme-idx");
+    $("marketGrid").innerHTML=themeButtons(THEMES,"data-theme-idx");
+  }
+  function renderFonts(){
+    fontChips.innerHTML=FONTS.map(function(f,i){
+      return '<button type="button" class="chip" data-font="'+i+'" aria-pressed="'+(i===state.font)+'" style="font-family:'+f.family+'">'+f.label+'</button>';
+    }).join("");
+  }
+  function renderCard(){
+    var occ=currentOcc(), theme=currentTheme();
+    gcard.style.background="linear-gradient(155deg,"+theme.from+" 0%,"+theme.to+" 100%)";
+    gcard.style.setProperty("--card-font", FONTS[state.font].family);
+    gcard.classList.toggle("has-photo", !!state.photoImg);
+    decoSvg.innerHTML=svgDeco(theme);
+    $("cardOcc").textContent=occ.occ;
+    $("cardHeadline").textContent=occ.headline;
+    $("cardHeadline").style.color=theme.accent;
+    $("cardName").textContent=displayName();
+    $("cardName").style.color=theme.accent;
+    $("cardMsg").textContent=state.msg;
+    var from=$("cardFrom");
+    if(state.sender.trim()){ from.hidden=false; from.textContent="من: "+state.sender.trim(); }
+    else from.hidden=true;
+    if(occ.bigYear){ bigYear.hidden=false; bigYear.textContent=occ.bigYear; }
+    else bigYear.hidden=true;
+    $("waBtn").href="https://wa.me/?text="+encodeURIComponent(greetingText());
+    $("scratchName").textContent=displayName();
+    $("scratchMsg").textContent=state.msg;
+  }
+  function renderAll(){
+    renderOccGrid($("occSearch").value); renderChips(); renderPhrases();
+    renderThemes(); renderFonts(); renderCard();
+  }
+  function selectOccasion(i, scroll){
+    state.occ=i; state.phrase=0;
+    state.msg=currentOcc().phrases[0]; msgInput.value=state.msg;
+    renderAll(); generateMessage(false);
+    if(scroll) $("editor").scrollIntoView({behavior:"smooth"});
+  }
+
+  occChips.addEventListener("click", function(e){
+    var b=e.target.closest("[data-occ]"); if(b) selectOccasion(+b.dataset.occ,false);
+  });
+  occGrid.addEventListener("click", function(e){
+    var b=e.target.closest("[data-occ-card]"); if(b) selectOccasion(+b.dataset.occCard,true);
+  });
+  $("occSearch").addEventListener("input", function(){ renderOccGrid(this.value); });
+  phraseList.addEventListener("click", function(e){
+    var b=e.target.closest("[data-phrase]"); if(!b) return;
+    state.phrase=+b.dataset.phrase; state.msg=currentOcc().phrases[state.phrase];
+    msgInput.value=state.msg; renderPhrases(); renderCard();
+  });
+  $("shuffleBtn").addEventListener("click", function(){
+    var n=currentOcc().phrases.length, next;
+    do{ next=Math.floor(Math.random()*n); }while(n>1 && next===state.phrase);
+    state.phrase=next; state.msg=currentOcc().phrases[next];
+    msgInput.value=state.msg; renderPhrases(); renderCard();
+  });
+  document.addEventListener("click", function(e){
+    var b=e.target.closest("[data-theme-idx]"); if(!b) return;
+    state.theme=+b.dataset.themeIdx; state.custom=null;
+    renderThemes(); renderCard();
+    if(b.closest("#freeGrid,#marketGrid")) $("editor").scrollIntoView({behavior:"smooth"});
+  });
+  fontChips.addEventListener("click", function(e){
+    var b=e.target.closest("[data-font]"); if(!b) return;
+    state.font=+b.dataset.font; renderFonts(); renderCard();
+  });
+  nameInput.addEventListener("input", function(){ state.name=nameInput.value; renderCard(); });
+  senderInput.addEventListener("input", function(){ state.sender=senderInput.value; renderCard(); });
+  msgInput.addEventListener("input", function(){ state.msg=msgInput.value; renderPhrases(); renderCard(); });
+
+  function syncCustom(){
+    state.custom={ from:$("colorFrom").value, to:$("colorTo").value, accent:$("colorAccent").value };
+    renderCard();
+  }
+  ["colorFrom","colorTo","colorAccent"].forEach(function(id){
+    $(id).addEventListener("input", syncCustom);
+  });
+  $("customReset").addEventListener("click", function(){
+    state.custom=null; renderCard(); toast("رجعنا لألوان التصميم الأصلية");
+  });
+
+  $("photoInput").addEventListener("change", function(){
+    var file=this.files && this.files[0]; if(!file) return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        state.photoImg=img; state.photoUrl=reader.result;
+        cardPhoto.src=reader.result; cardPhoto.hidden=false;
+        $("photoRemove").hidden=false; renderCard();
+        toast("اتضافت الصورة إلى الكارت");
+      };
+      img.onerror=function(){ toast("الصورة دي مش مقروءة، جرّب صورة تانية"); };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+  $("photoRemove").addEventListener("click", function(){
+    state.photoImg=null; state.photoUrl=""; cardPhoto.hidden=true; cardPhoto.removeAttribute("src");
+    $("photoInput").value=""; this.hidden=true; renderCard();
+  });
+
+  /* ---- examples ---- */
+  var EXAMPLES=[
+    { occ:4, theme:0, name:"أمي الحبيبة", phrase:1 },
+    { occ:0, theme:3, name:"أحمد", phrase:0 },
+    { occ:5, theme:1, name:"ست الحبايب", phrase:0 },
+    { occ:7, theme:2, name:"سارة", phrase:0 },
+    { occ:8, theme:8, name:"أحمد وسارة", phrase:0 },
+    { occ:9, theme:6, name:"نور", phrase:0 },
+    { occ:1, theme:2, name:"أهلي وأحبابي", phrase:0 },
+    { occ:15, theme:4, name:"أستاذ محمود", phrase:0 }
+  ];
+  $("exGrid").innerHTML=EXAMPLES.map(function(ex,i){
+    var o=OCCASIONS[ex.occ], t=THEMES[ex.theme];
+    return '<button type="button" class="ex" data-ex="'+i+'" style="background:linear-gradient(155deg,'+t.from+','+t.to+')">'
+      +'<span class="ex-head" style="color:'+t.accent+'">'+o.headline+'</span>'
+      +'<span class="ex-name">إلى '+ex.name+'</span>'
+      +'<span class="ex-use">استخدم هذا المثال</span></button>';
+  }).join("");
+  $("exGrid").addEventListener("click", function(e){
+    var b=e.target.closest("[data-ex]"); if(!b) return;
+    var ex=EXAMPLES[+b.dataset.ex];
+    state.occ=ex.occ; state.theme=ex.theme; state.custom=null; state.phrase=ex.phrase;
+    state.msg=OCCASIONS[ex.occ].phrases[ex.phrase]; msgInput.value=state.msg;
+    if(!nameInput.value.trim()){ nameInput.value=ex.name; state.name=ex.name; }
+    renderAll(); generateMessage(false);
+    gcard.scrollIntoView({behavior:"smooth",block:"center"});
+    toast("اتطبق المثال، غيّر الاسم وخليه على ذوقك");
+  });
+
+  /* ---- animation preview ---- */
+  function toggleAnimation(force){
+    var on = typeof force==="boolean" ? force : !gcard.classList.contains("animated");
+    gcard.classList.remove("animated");
+    if(on){ void gcard.offsetWidth; gcard.classList.add("animated"); }
+    $("animToggle").setAttribute("aria-pressed", on ? "true" : "false");
+    $("animToggle").textContent = on ? "إيقاف حركة الكارت" : "تشغيل حركة الكارت";
+    return on;
+  }
+  $("animToggle").addEventListener("click", function(){ toggleAnimation(); });
+  $("animToggle2").addEventListener("click", function(){
+    toggleAnimation(true);
+    gcard.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+
+  /* ---- studio ---- */
+  var MOODS=[
+    { id:"luxury", label:"فخم", theme:8, font:1, phrase:0 },
+    { id:"romantic", label:"رومانسي", theme:1, font:0, phrase:0 },
+    { id:"funny", label:"مضحك وخفيف", theme:3, font:2, phrase:2 },
+    { id:"simple", label:"بسيط وهادئ", theme:2, font:2, phrase:0 },
+    { id:"cartoon", label:"كرتوني مرح", theme:3, font:2, phrase:1 },
+    { id:"party", label:"احتفالي صاخب", theme:4, font:0, phrase:1 }
+  ];
+  var moodIdx=0;
+  function renderMoods(){
+    $("moodChips").innerHTML=MOODS.map(function(m,i){
+      return '<button type="button" class="chip" data-mood="'+i+'" aria-pressed="'+(i===moodIdx)+'">'+m.label+'</button>';
+    }).join("");
+  }
+  $("moodChips").addEventListener("click", function(e){
+    var b=e.target.closest("[data-mood]"); if(!b) return;
+    moodIdx=+b.dataset.mood; renderMoods();
+  });
+  $("studioSuggest").addEventListener("click", function(){
+    var m=MOODS[moodIdx];
+    state.theme=m.theme; state.custom=null; state.font=m.font;
+    state.phrase=Math.min(m.phrase, currentOcc().phrases.length-1);
+    state.msg=currentOcc().phrases[state.phrase]; msgInput.value=state.msg;
+    renderAll(); toggleAnimation(true);
+    $("editor").scrollIntoView({behavior:"smooth"});
+    toast("الاستوديو اختار لك طابع «"+m.label+"» — عدّل الاسم وخلاص");
+  });
+  var ENHANCE={
+    luxury:"بكل فخر ومحبة، {s}، وكل عام وأنت بخير وسعادة تليق بمقامك.",
+    romantic:"من قلبي لقلبك: {s}، ووجودك في حياتي أجمل ما فيها.",
+    funny:"اسمع يا نجم، {s}، وعقبال ما نحتفل بيك كل سنة وناكل التورتة كلها!",
+    simple:"{s}. أتمنى لك أيامًا هادئة وسعيدة، وكل عام وأنت بخير.",
+    cartoon:"يا بطل الأبطال، {s}، يلا نحتفل ونضحك ونلعب طول اليوم!",
+    party:"النهاردة يومك يا نجم! {s}، وكل سنة وإنت طيب ومبسوط ومنوّر الدنيا."
+  };
+  $("enhanceBtn").addEventListener("click", function(){
+    var simple=$("simpleInput").value.trim();
+    if(!simple){ toast("اكتب جملتك البسيطة الأول"); $("simpleInput").focus(); return; }
+    var tpl=ENHANCE[MOODS[moodIdx].id] || ENHANCE.simple;
+    state.msg=tpl.replace("{s}", simple.replace(/[.!؟]+$/,""));
+    msgInput.value=state.msg; renderPhrases(); renderCard();
+    $("editor").scrollIntoView({behavior:"smooth"});
+    toast("اتصاغت جملتك واتطبقت على الكارت");
+  });
+
+  /* ---- motion styles ---- */
+  var MOTIONS=[
+    { id:"confetti", label:"احتفال وكونفيتي" },
+    { id:"hearts", label:"قلوب متحركة" },
+    { id:"gold", label:"مؤثرات ذهبية" },
+    { id:"balloons", label:"بالونات" }
+  ];
+  function renderMotions(){
+    $("motionChips").innerHTML=MOTIONS.map(function(m){
+      return '<button type="button" class="chip" data-motion="'+m.id+'" aria-pressed="'+(m.id===state.motion)+'">'+m.label+'</button>';
+    }).join("");
+  }
+  $("motionChips").addEventListener("click", function(e){
+    var b=e.target.closest("[data-motion]"); if(!b) return;
+    state.motion=b.dataset.motion; renderMotions(); toggleAnimation(true);
+  });
+
+  /* ---- digital gift ---- */
+  function giftFromCard(){
+    $("giftName").value=displayName();
+    $("giftMsg").value=state.msg+(state.sender.trim() ? "\nمن: "+state.sender.trim() : "");
+    updateGiftReveal();
+  }
+  function updateGiftReveal(){
+    $("giftRevealName").textContent="إلى "+($("giftName").value.trim() || "أغلى الناس");
+    $("giftRevealMsg").textContent=$("giftMsg").value.trim() || state.msg;
+  }
+  $("giftFromCard").addEventListener("click", function(){ giftFromCard(); toast("اتملت بيانات الهدية من كارتك"); });
+  ["giftName","giftMsg"].forEach(function(id){ $(id).addEventListener("input", updateGiftReveal); });
+  $("giftBox").addEventListener("click", function(){
+    var open=this.classList.toggle("open");
+    this.setAttribute("aria-expanded", open ? "true" : "false");
+    $("giftReveal").classList.toggle("show", open);
+    $("giftHint").textContent=open ? "مفاجأة! دي رسالتك لصاحب الهدية" : "اضغط الصندوق لفتح المفاجأة";
+    updateGiftReveal();
+  });
+  $("giftReset").addEventListener("click", function(){
+    $("giftBox").classList.remove("open");
+    $("giftBox").setAttribute("aria-expanded","false");
+    $("giftReveal").classList.remove("show");
+    $("giftHint").textContent="اضغط الصندوق لفتح المفاجأة";
+  });
+  function tickCountdown(){
+    var v=$("giftDate").value, el=$("giftCountdown");
+    if(!v){ el.textContent=""; return; }
+    var diff=new Date(v).getTime()-Date.now();
+    if(diff<=0){ el.textContent="حان وقت المفاجأة!"; return; }
+    var s=Math.floor(diff/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600),
+        m=Math.floor(s%3600/60), sec=s%60;
+    el.textContent="باقي على المفاجأة: "+d+" يوم و"+h+" ساعة و"+m+" دقيقة و"+sec+" ثانية";
+  }
+  $("giftDate").addEventListener("change", tickCountdown);
+  setInterval(tickCountdown, 1000);
+
+  /* ---- message generator ---- */
+  var genVariant=0;
+  var RELATION={
+    friend:"يا صديقي العزيز", mother:"يا أمي الحبيبة", father:"يا أبي الغالي",
+    love:"يا حبيب قلبي", boss:"أستاذي الفاضل", formal:"حضراتكم الكرام"
+  };
+  function generateMessage(advance){
+    if(advance) genVariant++;
+    var dialect=$("dialectSel").value, relation=$("relationSel").value, length=$("lengthSel").value;
+    var name=displayName(), head=currentOcc().headline, who=RELATION[relation]||"يا غالي";
+    var templates={
+      eg:{ short:[
+          head+" "+who+"، كل سنة وإنت طيب وبخير، وربنا يسعد قلبك زي ما بتسعدنا دايمًا.",
+          "يا "+name+"، "+head+" من قلبي، يارب أيامك كلها فرح وستر وراحة بال."],
+        long:[
+          head+" "+who+"، حبيت أكون أول واحد يهنّيك ويقولك إن وجودك في حياتنا نعمة كبيرة. ربنا يبارك في عمرك وصحتك، ويحقق لك كل اللي بتتمناه، وتفضل دايمًا منوّر حياتنا بضحكتك وحضورك.",
+          "إلى "+name+"، "+head+" وكل سنة وإنت طيب. مهما قلت من كلام مش هيوفيك حقك، ربنا يخليك لينا ويديك على قد قلبك الكبير، ويجعل أيامك الجاية أجمل من اللي فاتت."]},
+      gulf:{ short:[
+          head+" "+who+"، عساك من عوّاده، والله يسعدك ويبارك لك في عمرك.",
+          "يا "+name+"، "+head+"، جعل أيامك كلها أفراح ومسرّات."],
+        long:[
+          head+" "+who+"، أسأل الله أن يبارك لك في عمرك وصحتك، وأن يجعل أيامك عامرة بالفرح والطمأنينة، وأن يحقق لك ما تتمنى وأكثر. كل عام وأنت بخير.",
+          "إلى "+name+"، "+head+"، وجودك نعمة نحمد الله عليها. عسى ربي يحفظك ويسعد قلبك، ويجعل القادم من عمرك أجمل وأبرك."]},
+      levant:{ short:[
+          head+" "+who+"، ينعاد عليك بالصحة والفرح، وكل سنة وإنت سالم.",
+          "يا "+name+"، "+head+"، الله يخليك إلنا ويفرّح قلبك دايمًا."],
+        long:[
+          head+" "+who+"، بتمنالك أيام حلوة متل قلبك، وصحة وعافية وفرح ما بيخلص. الله يبارك بعمرك ويحققلك كل شي بتتمناه، وكل سنة وإنت بألف خير.",
+          "إلى "+name+"، "+head+" من القلب. وجودك بحياتنا فرحة كبيرة، الله يديمك إلنا سند وضحكة، ويجعل أيامك الجاية أحلى وأهدى."]},
+      fusha:{ short:[
+          head+" "+who+"، كل عام وأنتم بخير وصحة وسعادة.",
+          "إلى "+name+"، "+head+"، أدام الله عليكم الفرح والطمأنينة."],
+        long:[
+          head+" "+who+"، أتقدم إليكم بأصدق التهاني وأطيب الأمنيات، سائلًا الله أن يبارك في عمركم وصحتكم، وأن يجعل أيامكم عامرة بالخير والسعادة والنجاح.",
+          "إلى "+name+"، "+head+"، وكل عام وأنتم بخير. نسأل الله أن يحفظكم ويرعاكم، وأن يحقق لكم ما تتمنون، وأن يديم عليكم نعمة الصحة وراحة البال."]}
+    };
+    var list=(templates[dialect]||templates.eg)[length]||templates.eg.short;
+    $("genOutput").value=list[genVariant%list.length];
+  }
+  $("genBtn").addEventListener("click", function(){ generateMessage(true); });
+  ["dialectSel","relationSel","lengthSel"].forEach(function(id){
+    $(id).addEventListener("change", function(){ generateMessage(false); });
+  });
+  $("genCopy").addEventListener("click", function(){ copyText($("genOutput").value,"اتنسخت الرسالة"); });
+  $("genToCard").addEventListener("click", function(){
+    var text=$("genOutput").value.trim(); if(!text) return;
+    state.msg=text.slice(0,220); msgInput.value=state.msg;
+    renderPhrases(); renderCard();
+    $("editor").scrollIntoView({behavior:"smooth"});
+    toast("اتحولت الرسالة إلى كارت");
+  });
+
+  /* ---- scratch card ---- */
+  var scratch=$("scratchCanvas"), sctx=scratch.getContext("2d"), scratching=false;
+  function coverScratch(){
+    var grad=sctx.createLinearGradient(0,0,640,360);
+    grad.addColorStop(0,"#7c2d8e"); grad.addColorStop(1,"#e5486c");
+    sctx.globalCompositeOperation="source-over";
+    sctx.fillStyle=grad; sctx.fillRect(0,0,640,360);
+    sctx.fillStyle="rgba(255,255,255,.9)";
+    sctx.font="900 40px Cairo, sans-serif"; sctx.textAlign="center"; sctx.direction="rtl";
+    sctx.fillText("اخدش هنا لتكشف المفاجأة",320,190);
+  }
+  function scratchAt(e){
+    var rect=scratch.getBoundingClientRect();
+    var x=(e.clientX-rect.left)*640/rect.width, y=(e.clientY-rect.top)*360/rect.height;
+    sctx.globalCompositeOperation="destination-out";
+    sctx.beginPath(); sctx.arc(x,y,42,0,Math.PI*2); sctx.fill();
+  }
+  scratch.addEventListener("pointerdown", function(e){ scratching=true; scratch.setPointerCapture(e.pointerId); scratchAt(e); });
+  scratch.addEventListener("pointermove", function(e){ if(scratching) scratchAt(e); });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    scratch.addEventListener(ev, function(){ scratching=false; });
+  });
+  $("scratchReset").addEventListener("click", coverScratch);
+
+  /* ---- wheel of wishes ---- */
+  var WISHES=[
+    "سنة مليانة صحة وستر وراحة بال، وتحقق فيها كل اللي بتتمناه.",
+    "ضحكة ما تفارقش وشك، وفرحة كبيرة جاية في الطريق.",
+    "رزق واسع ونجاح يفرّح قلبك وقلب كل اللي بيحبوك.",
+    "سفرية حلوة وذكريات أجمل مع أغلى الناس.",
+    "راحة بال وطمأنينة، وأيام هادية زي قلبك.",
+    "حلم كبير يتحقق السنة دي إن شاء الله.",
+    "لمة حلوة حوالينك دايمًا، وناس بتحبك بجد.",
+    "بداية جديدة أجمل من كل اللي فات."
+  ];
+  var wheelTurn=0, wheelWish="";
+  $("wheelSpin").addEventListener("click", function(){
+    var idx=Math.floor(Math.random()*WISHES.length);
+    wheelWish=WISHES[idx];
+    wheelTurn+=1440+(idx*45)+Math.floor(Math.random()*30);
+    $("wheel").style.transform="rotate("+wheelTurn+"deg)";
+    $("wheelResult").textContent="العجلة بتلف…";
+    $("wheelToCard").hidden=true;
+    setTimeout(function(){
+      $("wheelResult").textContent="أمنيتك: "+wheelWish;
+      $("wheelToCard").hidden=false;
+    }, 4300);
+  });
+  $("wheelToCard").addEventListener("click", function(){
+    if(!wheelWish) return;
+    state.msg=wheelWish; msgInput.value=state.msg;
+    renderPhrases(); renderCard();
+    $("editor").scrollIntoView({behavior:"smooth"});
+    toast("اتضافت الأمنية إلى الكارت");
+  });
+
+  /* ---- voice ---- */
+  var mediaRecorder=null, recChunks=[], recTimer=null, recSeconds=0, recUrl="";
+  $("recBtn").addEventListener("click", function(){
+    if(mediaRecorder && mediaRecorder.state==="recording"){ mediaRecorder.stop(); return; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder==="undefined"){
+      toast("التسجيل الصوتي مش متاح في المتصفح ده"); return;
+    }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      recChunks=[]; recSeconds=0;
+      mediaRecorder=new MediaRecorder(stream);
+      mediaRecorder.ondataavailable=function(e){ if(e.data.size) recChunks.push(e.data); };
+      mediaRecorder.onstop=function(){
+        stream.getTracks().forEach(function(t){ t.stop(); });
+        clearInterval(recTimer);
+        var blob=new Blob(recChunks,{type:mediaRecorder.mimeType||"audio/webm"});
+        if(recUrl) URL.revokeObjectURL(recUrl);
+        recUrl=URL.createObjectURL(blob);
+        var audio=$("recAudio"); audio.src=recUrl; audio.hidden=false;
+        var dl=$("recDownload"); dl.href=recUrl;
+        dl.download="تهنئة-صوتية."+((mediaRecorder.mimeType||"").indexOf("mp4")>-1 ? "m4a" : "webm");
+        dl.hidden=false;
+        $("recBtn").textContent="سجّل من جديد";
+        $("recStatus").textContent="خلص التسجيل، اسمعه أو نزّله وارفقه مع الكارت.";
+      };
+      mediaRecorder.start();
+      $("recBtn").textContent="إيقاف التسجيل";
+      $("recStatus").innerHTML='<span class="rec-dot"></span>جارٍ التسجيل… ٠ ثانية';
+      recTimer=setInterval(function(){
+        recSeconds++;
+        $("recStatus").innerHTML='<span class="rec-dot"></span>جارٍ التسجيل… '+recSeconds+' ثانية';
+      },1000);
+    }).catch(function(){ toast("محتاجين إذن الميكروفون عشان نسجل صوتك"); });
+  });
+  $("ttsBtn").addEventListener("click", function(){
+    if(!("speechSynthesis" in window)){ toast("القراءة الصوتية مش متاحة في المتصفح ده"); return; }
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(greetingText());
+    u.lang="ar-EG"; u.rate=.95;
+    var voices=window.speechSynthesis.getVoices().filter(function(v){ return v.lang && v.lang.indexOf("ar")===0; });
+    if(voices.length) u.voice=voices[0];
+    window.speechSynthesis.speak(u);
+  });
+  $("ttsStop").addEventListener("click", function(){
+    if("speechSynthesis" in window) window.speechSynthesis.cancel();
+  });
+
+  /* ---- occasion calendar (.ics download, nothing stored) ---- */
+  var reminders=[];
+  function icsEscape(s){ return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"); }
+  function icsDate(d){
+    return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+  }
+  function buildIcs(list){
+    var lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//HADYTI//Occasions//AR"];
+    list.forEach(function(r,i){
+      var start=new Date(r.date+"T00:00:00"), end=new Date(start.getTime()+86400000);
+      lines.push("BEGIN:VEVENT",
+        "UID:hadyti-"+Date.now()+"-"+i+"@hadyti",
+        "DTSTART;VALUE=DATE:"+icsDate(start),
+        "DTEND;VALUE=DATE:"+icsDate(end),
+        "RRULE:FREQ=YEARLY",
+        "SUMMARY:"+icsEscape(r.type+" "+r.name),
+        "DESCRIPTION:"+icsEscape("جهّز كارت "+r.type+" باسم "+r.name+" من هديتي HADYTI"),
+        "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY",
+        "DESCRIPTION:"+icsEscape("بكرة "+r.type+" "+r.name+" — جهّز هديتك"),
+        "END:VALARM","END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n");
+  }
+  function downloadBlob(blob,fileName,msg){
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a"); a.href=url; a.download=fileName;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },4000);
+    if(msg) toast(msg);
+  }
+  function renderReminders(){
+    var list=$("remList");
+    list.textContent="";
+    reminders.forEach(function(r,i){
+      var item=document.createElement("div"); item.className="reminder-item";
+      var title=document.createElement("b"); title.textContent=r.type+" — "+r.name;
+      var date=document.createElement("span"); date.textContent=r.date;
+      var dl=document.createElement("button");
+      dl.type="button"; dl.className="btn ghost small"; dl.dataset.remDl=i; dl.textContent="تنزيل التذكير";
+      var del=document.createElement("button");
+      del.type="button"; del.className="btn ghost small"; del.dataset.remDel=i; del.textContent="حذف";
+      item.append(title,date,dl,del);
+      list.appendChild(item);
+    });
+    $("remDownloadAll").hidden=reminders.length===0;
+  }
+  $("remAdd").addEventListener("click", function(){
+    var name=$("remName").value.trim(), date=$("remDate").value;
+    if(!name || !date){ toast("اكتب الاسم واختار التاريخ الأول"); return; }
+    reminders.push({ name:name, type:$("remType").value, date:date });
+    reminders.sort(function(a,b){ return a.date<b.date ? -1 : 1; });
+    $("remName").value=""; renderReminders();
+    toast("اتضافت المناسبة، نزّل ملف التقويم عشان يوصلك التذكير");
+  });
+  $("remList").addEventListener("click", function(e){
+    var dl=e.target.closest("[data-rem-dl]"), del=e.target.closest("[data-rem-del]");
+    if(dl){
+      var r=reminders[+dl.dataset.remDl];
+      downloadBlob(new Blob([buildIcs([r])],{type:"text/calendar"}),
+        "تذكير-"+r.type+"-"+r.name+".ics","اتنزل ملف التقويم، افتحه ليُضاف لهاتفك");
+    }
+    if(del){ reminders.splice(+del.dataset.remDel,1); renderReminders(); }
+  });
+  $("remDownloadAll").addEventListener("click", function(){
+    downloadBlob(new Blob([buildIcs(reminders)],{type:"text/calendar"}),
+      "مناسبات-هديتي.ics","اتنزلت كل التذكيرات في ملف تقويم واحد");
+  });
+
+  /* ---- orders / applications / feedback (copy-ready text, no fake checkout) ---- */
+  document.querySelectorAll(".order-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      copyText("أهلًا هديتي HADYTI، أنا مهتم بباقة: "+btn.dataset.service+
+        ".\nالمناسبة: "+currentOcc().label+" — الاسم: "+displayName()+
+        "\nمن فضلكم ابعتوا لي تفاصيل الإطلاق وطريقة الدفع عند تفعيلها.",
+        "اتنسخ طلب اهتمامك بالباقة");
+    });
+  });
+  $("designerCopy").addEventListener("click", function(){
+    var name=$("designerName").value.trim();
+    if(!name){ toast("اكتب اسمك الأول"); $("designerName").focus(); return; }
+    copyText("أهلًا هديتي HADYTI، أنا المصمم "+name+
+      "، وأرغب في الانضمام إلى سوق المصممين.\nأسلوبي الفني: "+($("designerStyle").value.trim()||"—")+
+      "\nرابط أعمالي: "+($("designerLink").value.trim()||"—"),
+      "اتنسخ طلب انضمامك كمصمم");
+  });
+  $("bizCopy").addEventListener("click", function(){
+    var org=$("bizOrg").value.trim();
+    if(!org){ toast("اكتب اسم المؤسسة الأول"); $("bizOrg").focus(); return; }
+    copyText("أهلًا هديتي HADYTI، نحن "+org+
+      " ونرغب في خدمة: "+$("bizService").value+
+      ".\nالعدد التقريبي: "+($("bizCount").value||"—")+
+      "\nمن فضلكم ابعتوا لنا عرض السعر والتفاصيل.",
+      "اتنسخ طلب المؤسسة");
+  });
+  $("feedbackCopy").addEventListener("click", function(){
+    var text=$("feedbackText").value.trim();
+    if(!text){ toast("اكتب رأيك الأول"); $("feedbackText").focus(); return; }
+    copyText("رأيي في هديتي HADYTI:\n"+text,"اتنسخ رأيك، شكرًا ليك");
+  });
+
+  /* ---- canvas export: image + animated video, made on the device ---- */
+  function drawDecoCanvas(ctx, theme, t){
+    decoItems(theme).forEach(function(it){
+      var x=it.x*1080;
+      var y=((it.y + (t<1 ? t*(.18+it.s*.22) : 0))%1)*1350;
+      var s=it.s*2.7;
+      ctx.save(); ctx.globalAlpha=it.a; ctx.fillStyle=theme.accent; ctx.strokeStyle=theme.accent;
+      ctx.translate(x,y);
+      if(theme.deco==="stars"){
+        var r=7*s; ctx.beginPath();
+        for(var k=0;k<8;k++){ var ang=k*Math.PI/4-Math.PI/2, rad=k%2 ? r*.28 : r;
+          var px=Math.cos(ang)*rad, py=Math.sin(ang)*rad;
+          if(k) ctx.lineTo(px,py); else ctx.moveTo(px,py); }
+        ctx.closePath(); ctx.fill();
+      } else if(theme.deco==="flowers"){
+        ctx.rotate(it.r*Math.PI/180); ctx.globalAlpha=it.a*.8;
+        for(var f=0;f<5;f++){ var a=f*72*Math.PI/180; ctx.beginPath();
+          ctx.arc(Math.cos(a)*6*s,Math.sin(a)*6*s,5.4*s,0,Math.PI*2); ctx.fill(); }
+        ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(0,0,3*s,0,Math.PI*2); ctx.fill();
+      } else if(theme.deco==="diamonds"){
+        ctx.rotate(Math.PI/4); ctx.lineWidth=4.3; ctx.strokeRect(-4*s,-4*s,8*s,8*s);
+      } else if(theme.deco==="balloons"){
+        ctx.beginPath(); ctx.ellipse(0,0,9*s,11*s,0,0,Math.PI*2); ctx.fill();
+        ctx.strokeStyle="#fff"; ctx.lineWidth=3.2; ctx.beginPath();
+        ctx.moveTo(0,11*s); ctx.quadraticCurveTo(4*s,19*s,0,27*s); ctx.stroke();
+      } else if(theme.deco==="confetti"){
+        ctx.rotate(it.r*Math.PI/180); ctx.fillRect(-5*s,-2*s,10*s,4*s);
+      } else {
+        var h=9*s; ctx.beginPath();
+        ctx.moveTo(0,h*.85);
+        ctx.bezierCurveTo(-h*1.15,-h*.1,-h*.55,-h*1.05,0,-h*.4);
+        ctx.bezierCurveTo(h*.55,-h*1.05,h*1.15,-h*.1,0,h*.85);
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+  }
+  function drawMotion(ctx, theme, t){
+    var rnd=mulberry(4242), colors=[theme.accent,"#ffffff","#f2c94c","#fb7185"];
+    for(var i=0;i<70;i++){
+      var bx=rnd(), by=rnd(), s=.6+rnd(), speed=.25+rnd()*.45, rot=rnd()*360;
+      var x=bx*1080 + Math.sin((t*6)+i)*18;
+      var y=((by + t*speed)%1)*1350;
+      ctx.save(); ctx.globalAlpha=.85; ctx.translate(x,y); ctx.rotate((rot+t*220)*Math.PI/180);
+      ctx.fillStyle=colors[i%colors.length];
+      if(state.motion==="hearts"){
+        var h=17*s; ctx.beginPath();
+        ctx.moveTo(0,h*.85);
+        ctx.bezierCurveTo(-h*1.15,-h*.1,-h*.55,-h*1.05,0,-h*.4);
+        ctx.bezierCurveTo(h*.55,-h*1.05,h*1.15,-h*.1,0,h*.85);
+        ctx.fill();
+      } else if(state.motion==="balloons"){
+        ctx.beginPath(); ctx.ellipse(0,0,17*s,21*s,0,0,Math.PI*2); ctx.fill();
+        ctx.strokeStyle="rgba(255,255,255,.85)"; ctx.lineWidth=2.4; ctx.beginPath();
+        ctx.moveTo(0,21*s); ctx.quadraticCurveTo(7*s,34*s,0,48*s); ctx.stroke();
+      } else if(state.motion==="gold"){
+        ctx.fillStyle="#f2c94c";
+        var r=15*s; ctx.beginPath();
+        for(var k=0;k<8;k++){ var ang=k*Math.PI/4-Math.PI/2, rad=k%2 ? r*.3 : r;
+          var px=Math.cos(ang)*rad, py=Math.sin(ang)*rad;
+          if(k) ctx.lineTo(px,py); else ctx.moveTo(px,py); }
+        ctx.closePath(); ctx.fill();
+      } else {
+        ctx.fillRect(-13*s,-5*s,26*s,10*s);
+      }
+      ctx.restore();
+    }
+  }
+  function wrapText(ctx, text, maxWidth){
+    var words=text.split(/\s+/).filter(Boolean), lines=[], line="";
+    words.forEach(function(w){
+      var test=line ? line+" "+w : w;
+      if(ctx.measureText(test).width>maxWidth && line){ lines.push(line); line=w; }
+      else line=test;
+    });
+    if(line) lines.push(line);
+    return lines;
+  }
+  function fitFont(ctx, text, weight, family, startPx, maxWidth){
+    var px=startPx;
+    while(px>28){
+      ctx.font=weight+" "+px+"px "+family;
+      if(ctx.measureText(text).width<=maxWidth) break;
+      px-=6;
+    }
+    return px;
+  }
+  function roundRectPath(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+  }
+  function phase(t,start,end){
+    if(t>=1) return 1;
+    var p=(t-start)/(end-start);
+    return p<0 ? 0 : p>1 ? 1 : p;
+  }
+  function drawCard(canvas, t, withMotion){
+    var occ=currentOcc(), theme=currentTheme(), W=1080, H=1350;
+    var ctx=canvas.getContext("2d");
+    ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+    var grad=ctx.createLinearGradient(0,0,W,H);
+    grad.addColorStop(0,theme.from); grad.addColorStop(1,theme.to);
+    ctx.fillStyle=grad; ctx.fillRect(0,0,W,H);
+    drawDecoCanvas(ctx,theme,t);
+    if(withMotion) drawMotion(ctx,theme,t);
+
+    if(occ.bigYear){
+      ctx.save(); ctx.globalAlpha=.13*phase(t,0,.5); ctx.fillStyle="#fff"; ctx.textAlign="center";
+      ctx.font="900 320px Cairo, sans-serif";
+      ctx.fillText(occ.bigYear,W/2,H-130); ctx.restore();
+    }
+    ctx.save(); ctx.globalAlpha=.35+.65*t;
+    ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=4;
+    roundRectPath(ctx,46,46,W-92,H-92,40); ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.lineWidth=2;
+    roundRectPath(ctx,64,64,W-128,H-128,32); ctx.stroke();
+    ctx.restore();
+
+    var hasPhoto=!!state.photoImg;
+    var Y=hasPhoto
+      ? { occ:145, head:252, divider:338, photo:472, to:602, name:708, msg:880 }
+      : { occ:168, head:300, divider:408, to:492, name:612, msg:765 };
+    ctx.direction="rtl"; ctx.textAlign="center"; ctx.textBaseline="middle";
+
+    function text(str,y,alpha,draw){
+      if(alpha<=0) return;
+      ctx.save(); ctx.globalAlpha=alpha;
+      ctx.translate(0,(1-alpha)*36);
+      draw();
+      ctx.restore();
+    }
+    text(occ.occ,Y.occ,phase(t,.02,.22),function(){
+      ctx.fillStyle="rgba(255,255,255,.94)";
+      ctx.font="800 46px Cairo, sans-serif";
+      ctx.fillText(occ.occ,W/2,Y.occ);
+    });
+    var headA=phase(t,.12,.38);
+    text(occ.headline,Y.head,headA,function(){
+      ctx.fillStyle=theme.accent;
+      ctx.shadowColor="rgba(0,0,0,.35)"; ctx.shadowBlur=26; ctx.shadowOffsetY=6;
+      fitFont(ctx,occ.headline,"700",FONTS[state.font].family,(hasPhoto?112:128)*(.92+.08*headA),W-220);
+      ctx.fillText(occ.headline,W/2,Y.head);
+    });
+    var divA=phase(t,.28,.48);
+    if(divA>0){
+      ctx.save(); ctx.globalAlpha=divA;
+      var half=330*divA;
+      var lg=ctx.createLinearGradient(W/2-half,0,W/2+half,0);
+      lg.addColorStop(0,"rgba(255,255,255,0)"); lg.addColorStop(.5,"rgba(255,255,255,.85)"); lg.addColorStop(1,"rgba(255,255,255,0)");
+      ctx.fillStyle=lg; ctx.fillRect(W/2-half,Y.divider-2,half*2,4);
+      ctx.translate(W/2,Y.divider); ctx.rotate(Math.PI/4);
+      ctx.fillStyle="#fff"; ctx.fillRect(-13,-13,26,26);
+      ctx.restore();
+    }
+    if(hasPhoto){
+      var photoA=phase(t,.38,.6), radius=82*(.7+.3*photoA);
+      if(photoA>0){
+        ctx.save(); ctx.globalAlpha=photoA;
+        ctx.beginPath(); ctx.arc(W/2,Y.photo,radius,0,Math.PI*2); ctx.clip();
+        var img=state.photoImg, side=Math.min(img.naturalWidth,img.naturalHeight);
+        ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,
+          W/2-radius,Y.photo-radius,radius*2,radius*2);
+        ctx.restore();
+        ctx.save(); ctx.globalAlpha=photoA;
+        ctx.beginPath(); ctx.arc(W/2,Y.photo,radius,0,Math.PI*2);
+        ctx.strokeStyle="rgba(255,255,255,.85)"; ctx.lineWidth=11; ctx.stroke();
+        ctx.restore();
+      }
+    }
+    text("إلى",Y.to,phase(t,.48,.66),function(){
+      ctx.fillStyle="rgba(255,255,255,.94)";
+      ctx.font="700 48px Cairo, sans-serif";
+      ctx.fillText("إلى",W/2,Y.to);
+    });
+    var nameA=phase(t,.55,.78);
+    text(displayName(),Y.name,nameA,function(){
+      ctx.fillStyle=theme.accent;
+      ctx.shadowColor="rgba(0,0,0,.35)"; ctx.shadowBlur=26; ctx.shadowOffsetY=6;
+      fitFont(ctx,displayName(),"700",FONTS[state.font].family,(hasPhoto?104:116)*(.92+.08*nameA),W-200);
+      ctx.fillText(displayName(),W/2,Y.name);
+    });
+    text(state.msg,Y.msg,phase(t,.7,.9),function(){
+      ctx.fillStyle="#fff";
+      ctx.font="600 50px Cairo, sans-serif";
+      var lines=wrapText(ctx,state.msg,W-250);
+      var startY=Y.msg-(lines.length-1)*43;
+      lines.forEach(function(line,i){ ctx.fillText(line,W/2,startY+i*86); });
+    });
+    text("from",H-160,phase(t,.85,1),function(){
+      if(state.sender.trim()){
+        ctx.font="800 46px Cairo, sans-serif";
+        ctx.fillStyle="rgba(255,255,255,.95)";
+        ctx.fillText("من: "+state.sender.trim(),W/2,H-168);
+      }
+      ctx.font="800 34px Cairo, sans-serif";
+      ctx.fillStyle="rgba(255,255,255,.75)";
+      ctx.fillText("HADYTI – هديتي",W/2,H-92);
+    });
+    ctx.setTransform(1,0,0,1,0,0);
+  }
+  function loadFonts(){
+    if(!(document.fonts && document.fonts.load)) return Promise.resolve();
+    return Promise.all([
+      document.fonts.load("700 100px 'Aref Ruqaa'"),
+      document.fonts.load("700 100px 'Amiri'"),
+      document.fonts.load("800 50px Cairo"),
+      document.fonts.load("600 50px Cairo")
+    ]);
+  }
+  function shareOrDownload(blob,fileName,msg){
+    var file=null;
+    try{ file=new File([blob],fileName,{type:blob.type}); }catch(e){}
+    if(file && navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file],title:currentOcc().headline})
+        .then(function(){ toast(msg); })
+        .catch(function(){ downloadBlob(blob,fileName,msg); });
+    } else {
+      downloadBlob(blob,fileName,msg);
+    }
+  }
+  $("downloadBtn").addEventListener("click", function(){
+    var btn=this; btn.disabled=true; btn.textContent="جارٍ تجهيز الصورة...";
+    loadFonts().then(function(){
+      var canvas=document.createElement("canvas"); canvas.width=1080; canvas.height=1350;
+      drawCard(canvas,1,false);
+      canvas.toBlob(function(blob){
+        btn.disabled=false; btn.textContent="تنزيل الكارت صورة";
+        if(!blob){ toast("حصلت مشكلة، جرّب مرة تانية"); return; }
+        shareOrDownload(blob,"هديتي-"+currentOcc().label+"-"+displayName()+".png",
+          "اتنزل الكارت، ابعثه لمن تحب");
+      },"image/png");
+    });
+  });
+  function exportVideo(btn){
+    if(typeof MediaRecorder==="undefined" || !HTMLCanvasElement.prototype.captureStream){
+      toast("صناعة الفيديو مش متاحة في المتصفح ده، جرّب متصفحًا أحدث"); return;
+    }
+    var mime=["video/mp4","video/webm;codecs=vp9","video/webm"].filter(function(m){
+      return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m);
+    })[0];
+    if(!mime){ toast("صناعة الفيديو مش متاحة في المتصفح ده"); return; }
+    var oldText=btn.textContent;
+    btn.disabled=true; btn.textContent="جارٍ صناعة الفيديو...";
+    loadFonts().then(function(){
+      var canvas=document.createElement("canvas"); canvas.width=720; canvas.height=900;
+      drawCard(canvas,0,true);
+      var stream=canvas.captureStream(30), chunks=[];
+      var recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000});
+      recorder.ondataavailable=function(e){ if(e.data.size) chunks.push(e.data); };
+      recorder.onstop=function(){
+        btn.disabled=false; btn.textContent=oldText;
+        var blob=new Blob(chunks,{type:mime.split(";")[0]});
+        var ext=mime.indexOf("mp4")>-1 ? "mp4" : "webm";
+        shareOrDownload(blob,"هديتي-فيديو-"+currentOcc().label+"-"+displayName()+"."+ext,
+          "اتنزل فيديو المفاجأة، ابعثه لمن تحب");
+      };
+      recorder.start(200);
+      var start=performance.now(), DURATION=4200;
+      function frame(tNow){
+        var t=Math.min(1,(tNow-start)/DURATION);
+        drawCard(canvas,t,true);
+        if(t<1) requestAnimationFrame(frame);
+        else setTimeout(function(){ if(recorder.state!=="inactive") recorder.stop(); },250);
+      }
+      requestAnimationFrame(frame);
+    }).catch(function(){
+      btn.disabled=false; btn.textContent=oldText;
+      toast("حصلت مشكلة في صناعة الفيديو، جرّب مرة تانية");
+    });
+  }
+  $("videoBtn").addEventListener("click", function(){ exportVideo(this); });
+  $("videoBtn2").addEventListener("click", function(){ exportVideo(this); });
+  $("copyBtn").addEventListener("click", function(){ copyText(greetingText(),"اتنسخ نص التهنئة"); });
+
+  /* ---- init ---- */
+  msgInput.value=state.msg;
+  $("remDate").min=new Date().toISOString().slice(0,10);
+  renderAll();
+  renderMoods();
+  renderMotions();
+  giftFromCard();
+  generateMessage(false);
+  coverScratch();
+})();
+</script>
+</body>
+</html>
